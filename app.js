@@ -967,7 +967,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ==========================================
-  // 図鑑モード (取得回数は表示しない)
+  // 図鑑モード
   // ==========================================
   function renderEncyclopedia() {
     const unlockedMap = storageManager.getUnlockedData();
@@ -992,7 +992,6 @@ document.addEventListener("DOMContentLoaded", () => {
       card.className = `encyclopedia-card card-panel ${isUnlocked ? "unlocked" : "locked"}`;
 
       if (isUnlocked) {
-        // ★要件: 取得回数は集計・表示しなくて良い
         card.innerHTML = `
           <div class="card-badge" style="background-color:${type.badgeColor}">${type.rarity}</div>
           <div class="card-avatar">${getAvatarHtml(type, "card-avatar-size")}</div>

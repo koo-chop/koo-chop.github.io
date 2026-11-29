@@ -25,7 +25,7 @@ class QuizStorage {
       if (!id) {
         this.isFirstVisit = true;
         if (typeof crypto !== "undefined" && crypto.getRandomValues) {
-          id = "usr_" + ([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g, c =>
+          id = "usr_" + ([1e7] + -1e3 + -4e3 + -8e3 + -1e11).replace(/[018]/g, c =>
             (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16)
           );
         } else {
@@ -111,12 +111,12 @@ class QuizStorage {
         ...historyEntry
       };
       history.unshift(newEntry);
-      
+
       // 最大100件まで保持
       if (history.length > 100) {
         history.pop();
       }
-      
+
       localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(history));
 
       // サーバー同期フック
@@ -150,30 +150,12 @@ class QuizStorage {
     const unlockedIds = Object.keys(unlocked);
     const totalTypes = allTypesMaster.length;
 
-    // タイプごとの出現頻度カウント
-    const typeCounts = {};
-    allTypesMaster.forEach(t => { typeCounts[t.id] = 0; });
-    history.forEach(h => {
-      if (typeCounts[h.resultTypeId] !== undefined) {
-        typeCounts[h.resultTypeId]++;
-      }
-    });
-
-    // モード別回数
-    const modeCounts = { quiz: 0, free_tuning: 0 };
-    history.forEach(h => {
-      if (h.mode === "free_tuning") modeCounts.free_tuning++;
-      else modeCounts.quiz++;
-    });
-
     return {
       userId: this.userId,
       totalDiagnoses: history.length,
-      modeCounts: modeCounts,
       unlockedCount: unlockedIds.length,
       totalTypes: totalTypes,
       completionRate: totalTypes > 0 ? ((unlockedIds.length / totalTypes) * 100).toFixed(1) : "0.0",
-      typeCounts: typeCounts,
       unlockedMap: unlocked
     };
   }
