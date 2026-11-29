@@ -32,9 +32,12 @@ document.addEventListener("DOMContentLoaded", () => {
     tabIconQuiz: document.getElementById("tab-icon-quiz"),
     tabIconTuning: document.getElementById("tab-icon-tuning"),
     tabIconEncyclopedia: document.getElementById("tab-icon-encyclopedia"),
+    screenIconTuning: document.getElementById("screen-icon-tuning"),
+    screenIconEncyclopedia: document.getElementById("screen-icon-encyclopedia"),
+    headerBrandIcon: document.getElementById("header-brand-icon"),
     headerTitle: document.getElementById("header-title"),
     headerTitleText: document.getElementById("header-title-text"),
-    
+
     // スクリーンコンテナ
     screens: {
       quiz: document.getElementById("screen-quiz"),
@@ -91,6 +94,13 @@ document.addEventListener("DOMContentLoaded", () => {
     modalInfo: document.getElementById("modal-info"),
     modalInfoClose: document.getElementById("modal-info-close"),
 
+    // 初回起動時 注意書きモーダル要素
+    modalFirstVisit: document.getElementById("modal-first-visit"),
+    modalFirstVisitClose: document.getElementById("modal-first-visit-close"),
+    modalFirstVisitTitle: document.getElementById("modal-first-visit-title"),
+    modalFirstVisitContent: document.getElementById("modal-first-visit-content"),
+    btnFirstVisitOk: document.getElementById("btn-first-visit-ok"),
+
     // トースト通知 & 全画面フェードオーバーレイ
     toastContainer: document.getElementById("toast-container"),
     fadeOverlay: document.getElementById("screen-fade-overlay"),
@@ -132,29 +142,92 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ==========================================
-  // システム画像アセット適用処理 (UI_ASSETS による画像差し替え & ホバー切り替え)
+  // カスタム画像サイズ・状態同期ヘルパー
+  // ==========================================
+  function getButtonAssetUrls(cfg) {
+    if (!cfg) return { defaultImg: "", activeImg: "" };
+    const defaultImg = (cfg.defaultImg || cfg.buttonImg || "").trim();
+    const activeImg = (cfg.activeImg || cfg.buttonActiveImg || cfg.hoverImg || cfg.buttonHoverImg || "").trim();
+    return { defaultImg, activeImg };
+  }
+
+  function applyCustomImageDimensions(imgEl, cfg) {
+    if (!imgEl || !cfg) return;
+    if (cfg.width) imgEl.style.width = typeof cfg.width === "number" ? `${cfg.width}px` : cfg.width;
+    if (cfg.height) imgEl.style.height = typeof cfg.height === "number" ? `${cfg.height}px` : cfg.height;
+    if (cfg.maxWidth) imgEl.style.maxWidth = typeof cfg.maxWidth === "number" ? `${cfg.maxWidth}px` : cfg.maxWidth;
+    if (cfg.maxHeight) imgEl.style.maxHeight = typeof cfg.maxHeight === "number" ? `${cfg.maxHeight}px` : cfg.maxHeight;
+  }
+
+  function syncButtonImageState(btn, cfg, forceActive = false) {
+    if (!btn || !cfg) return;
+    const imgEl = btn.querySelector(".btn-img-asset");
+    if (!imgEl) return;
+
+    const { defaultImg, activeImg } = getButtonAssetUrls(cfg);
+    const isActiveState =
+      forceActive ||
+      btn.classList.contains("active") ||
+      btn.classList.contains("is-shivering") ||
+      btn.matches(":hover");
+
+    if (isActiveState && activeImg !== "") {
+      imgEl.src = activeImg;
+    } else if (defaultImg !== "") {
+      imgEl.src = defaultImg;
+    }
+  }
+
+  // ==========================================
+  // システム画像アセット適用処理 (UI_ASSETS による画像差し替え & アクティブ切り替え)
   // ==========================================
   function applyUIAssets() {
     if (typeof UI_ASSETS === "undefined") return;
 
-    // 1. システムタイトルロゴ
+    // 1. システムタイトルロゴ & ヘッダーアイコン
     if (UI_ASSETS.titleImage && UI_ASSETS.titleImage.trim() !== "" && elements.headerTitle) {
-      elements.headerTitle.innerHTML = `<img src="${UI_ASSETS.titleImage}" alt="悪魔狂信者タイプ診断" class="header-title-img">`;
+      elements.headerTitle.innerHTML = `<img src="${UI_ASSETS.titleImage}" alt="狂信タイプ診断" class="header-title-img">`;
+    }
+    if (UI_ASSETS.headerIcon && elements.headerBrandIcon) {
+      const iconCfg = typeof UI_ASSETS.headerIcon === "string"
+        ? { image: UI_ASSETS.headerIcon }
+        : UI_ASSETS.headerIcon;
+      if (iconCfg.image && iconCfg.image.trim() !== "") {
+        const img = document.createElement("img");
+        img.src = iconCfg.image.trim();
+        img.alt = iconCfg.alt || "ヘッダーアイコン";
+        img.className = "header-icon-img";
+        applyCustomImageDimensions(img, iconCfg);
+        elements.headerBrandIcon.innerHTML = "";
+        elements.headerBrandIcon.appendChild(img);
+      }
     }
 
-    // 2. タブアイコン
-    const tabConfigs = [
-      { el: elements.tabIconQuiz, cfg: UI_ASSETS.tabs?.quiz },
-      { el: elements.tabIconTuning, cfg: UI_ASSETS.tabs?.tuning },
-      { el: elements.tabIconEncyclopedia, cfg: UI_ASSETS.tabs?.encyclopedia }
+    // 2. タブアイコン ＆ 各画面タイトル(h2)アイコン
+    const tabIconConfigs = [
+      { el: elements.tabIconQuiz, cfg: UI_ASSETS.tabs?.quiz, imgClass: "tab-custom-icon" },
+      { el: elements.tabIconTuning, cfg: UI_ASSETS.tabs?.tuning, imgClass: "tab-custom-icon" },
+      { el: elements.tabIconEncyclopedia, cfg: UI_ASSETS.tabs?.encyclopedia, imgClass: "tab-custom-icon" },
+      { el: elements.screenIconTuning, cfg: UI_ASSETS.tabs?.tuning, imgClass: "screen-title-icon-img" },
+      { el: elements.screenIconEncyclopedia, cfg: UI_ASSETS.tabs?.encyclopedia, imgClass: "screen-title-icon-img" }
     ];
-    tabConfigs.forEach(item => {
-      if (item.el && item.cfg?.icon && item.cfg.icon.trim() !== "") {
-        item.el.innerHTML = `<img src="${item.cfg.icon}" alt="tab icon" class="tab-custom-icon">`;
+    tabIconConfigs.forEach(item => {
+      if (!item.el || !item.cfg?.icon) return;
+      const iconCfg = typeof item.cfg.icon === "string"
+        ? { image: item.cfg.icon }
+        : item.cfg.icon;
+      if (iconCfg.image && iconCfg.image.trim() !== "") {
+        const img = document.createElement("img");
+        img.src = iconCfg.image.trim();
+        img.alt = iconCfg.alt || "tab icon";
+        img.className = item.imgClass;
+        applyCustomImageDimensions(img, iconCfg);
+        item.el.innerHTML = "";
+        item.el.appendChild(img);
       }
     });
 
-    // 3. ボタン画像（通常時 & ホバー時切り替え対応）
+    // 3. ボタン画像（通常時 & アクティブ時切り替え対応）
     const buttonMap = [
       { btn: elements.btnSubmitQuiz, cfg: UI_ASSETS.buttons?.submitQuiz },
       { btn: elements.btnSubmitTuning, cfg: UI_ASSETS.buttons?.submitTuning },
@@ -169,36 +242,25 @@ document.addEventListener("DOMContentLoaded", () => {
 
     buttonMap.forEach(({ btn, cfg }) => {
       if (!btn || !cfg) return;
-      const defaultImg = cfg.defaultImg || cfg.buttonImg;
-      const hoverImg = cfg.hoverImg || cfg.buttonHoverImg;
+      const { defaultImg, activeImg } = getButtonAssetUrls(cfg);
 
-      if (defaultImg && defaultImg.trim() !== "") {
+      if (defaultImg !== "") {
         btn.classList.add("btn-has-custom-img");
         btn.innerHTML = `<img src="${defaultImg}" alt="button" class="btn-img-asset">`;
 
         const imgEl = btn.querySelector(".btn-img-asset");
+        applyCustomImageDimensions(imgEl, cfg);
 
-        // 原寸表示をデフォルトとしつつ、UI_ASSETS に明示的なサイズ指定(width/height/maxWidth/maxHeight)があれば適用
-        if (cfg.width) imgEl.style.width = typeof cfg.width === "number" ? `${cfg.width}px` : cfg.width;
-        if (cfg.height) imgEl.style.height = typeof cfg.height === "number" ? `${cfg.height}px` : cfg.height;
-        if (cfg.maxWidth) imgEl.style.maxWidth = typeof cfg.maxWidth === "number" ? `${cfg.maxWidth}px` : cfg.maxWidth;
-        if (cfg.maxHeight) imgEl.style.maxHeight = typeof cfg.maxHeight === "number" ? `${cfg.maxHeight}px` : cfg.maxHeight;
-
-        if (hoverImg && hoverImg.trim() !== "") {
-          // ホバー画像を事前ロードして切り替えのチラつきを防止
+        if (activeImg !== "") {
+          // アクティブ画像を事前ロードして切り替えのチラつきを防止
           const preloadImg = new Image();
-          preloadImg.src = hoverImg;
+          preloadImg.src = activeImg;
 
-          btn.addEventListener("mouseenter", () => {
-            imgEl.src = hoverImg;
-          });
-          btn.addEventListener("mouseleave", () => {
-            // ★重要: is-shivering またはアクティブなナビタブ（現在表示中の画面）はホバー画像を維持する
-            if (btn.classList.contains("is-shivering") || btn.classList.contains("active")) {
-              return;
-            }
-            imgEl.src = defaultImg;
-          });
+          btn.addEventListener("mouseenter", () => syncButtonImageState(btn, cfg, true));
+          btn.addEventListener("mouseleave", () => syncButtonImageState(btn, cfg, false));
+          btn.addEventListener("touchstart", () => syncButtonImageState(btn, cfg, true), { passive: true });
+          btn.addEventListener("touchend", () => syncButtonImageState(btn, cfg, false));
+          btn.addEventListener("touchcancel", () => syncButtonImageState(btn, cfg, false));
         }
       }
     });
@@ -211,17 +273,19 @@ document.addEventListener("DOMContentLoaded", () => {
         const urlVal = src.startsWith("url(") ? src : `url("${src}")`;
         document.documentElement.style.setProperty("--common-border-image-source", urlVal);
 
-        // ホバー時・選択時画像の適用 (hoverSource または selectedSource、未指定時は通常画像)
-        const hoverSrc = (cfg.hoverSource && cfg.hoverSource.trim() !== "")
-          ? cfg.hoverSource.trim()
-          : ((cfg.selectedSource && cfg.selectedSource.trim() !== "") ? cfg.selectedSource.trim() : src);
-        const hoverUrlVal = hoverSrc.startsWith("url(") ? hoverSrc : `url("${hoverSrc}")`;
-        document.documentElement.style.setProperty("--common-border-image-hover-source", hoverUrlVal);
+        // アクティブ時（選択・ホバー・タップ時）画像の適用 (activeSource / 旧 hoverSource / selectedSource 対応)
+        const activeSrc = (cfg.activeSource && cfg.activeSource.trim() !== "")
+          ? cfg.activeSource.trim()
+          : ((cfg.hoverSource && cfg.hoverSource.trim() !== "")
+            ? cfg.hoverSource.trim()
+            : ((cfg.selectedSource && cfg.selectedSource.trim() !== "") ? cfg.selectedSource.trim() : src));
+        const activeUrlVal = activeSrc.startsWith("url(") ? activeSrc : `url("${activeSrc}")`;
+        document.documentElement.style.setProperty("--common-border-image-active-source", activeUrlVal);
 
-        // ホバー・選択画像をプリロードして切り替え遅延・チラつきを防止
-        if (hoverSrc) {
-          const preloadBorderHover = new Image();
-          preloadBorderHover.src = hoverSrc.replace(/^url\(["']?/, "").replace(/["']?\)$/, "");
+        // アクティブ枠線画像をプリロードして切り替え遅延・チラつきを防止
+        if (activeSrc) {
+          const preloadBorderActive = new Image();
+          preloadBorderActive.src = activeSrc.replace(/^url\(["']?/, "").replace(/["']?\)$/, "");
         }
 
         if (cfg.slice !== undefined && cfg.slice !== null) {
@@ -246,23 +310,68 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ==========================================
-  // 初期化
+  // 初回起動時 注意書きモーダル（data.js の FIRST_VISIT_NOTICE を反映）
   // ==========================================
+  function renderFirstVisitNotice() {
+    if (typeof FIRST_VISIT_NOTICE === "undefined") return;
+    if (elements.modalFirstVisitTitle && FIRST_VISIT_NOTICE.title) {
+      elements.modalFirstVisitTitle.textContent = FIRST_VISIT_NOTICE.title;
+    }
+    if (elements.modalFirstVisitContent && Array.isArray(FIRST_VISIT_NOTICE.paragraphs)) {
+      elements.modalFirstVisitContent.innerHTML = "";
+      FIRST_VISIT_NOTICE.paragraphs.forEach(text => {
+        const p = document.createElement("p");
+        // 安全にテキストを出力しつつ \n を <br> に変換
+        const lines = String(text).split("\n");
+        lines.forEach((line, idx) => {
+          p.appendChild(document.createTextNode(line));
+          if (idx < lines.length - 1) {
+            p.appendChild(document.createElement("br"));
+          }
+        });
+        elements.modalFirstVisitContent.appendChild(p);
+      });
+    }
+    if (elements.btnFirstVisitOk && FIRST_VISIT_NOTICE.buttonText) {
+      elements.btnFirstVisitOk.textContent = FIRST_VISIT_NOTICE.buttonText;
+    }
+  }
+
+  function openFirstVisitModal() {
+    renderFirstVisitNotice();
+    if (elements.modalFirstVisit) {
+      elements.modalFirstVisit.classList.remove("hidden");
+    }
+  }
+
+  function closeFirstVisitModal() {
+    if (elements.modalFirstVisit) {
+      elements.modalFirstVisit.classList.add("hidden");
+    }
+  }
+
   function init() {
     setupEventListeners();
     renderQuestion(0);
     renderTuningSliders();
     applyUIAssets();
+    renderFirstVisitNotice();
     switchScreen("quiz");
+
+    // ★初回起動時（初めてユーザーIDを作成したとき）のみ注意書きモーダルを表示
+    if (typeof storageManager.isNewUser === "function" && storageManager.isNewUser()) {
+      openFirstVisitModal();
+    }
 
     // 開発者・制作者用コンソール
     window.__DEVIL_STATS__ = {
       getUserId: () => storageManager.getUserId(),
       getStats: () => storageManager.getStatistics(RESULT_TYPES),
+      showNotice: () => openFirstVisitModal(),
       unlockAll: () => {
         storageManager.unlockAllTypes(RESULT_TYPES);
         renderEncyclopedia();
-        console.log("すべての図鑑タイプ（全20種）を解放しました");
+        console.log(`すべての図鑑タイプ（全${RESULT_TYPES.length}種）を解放しました`);
       },
       resetData: () => {
         storageManager.resetAllData();
@@ -274,7 +383,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // ==========================================
   // ナビゲーションタブの画像状態同期
-  // 現在表示中の画面（active）またはホバー時はホバー画像を表示
+  // 現在表示中の画面（active）またはホバー時はアクティブ画像を表示
   // ==========================================
   function updateNavTabImages() {
     if (typeof UI_ASSETS === "undefined" || !UI_ASSETS.tabs) return;
@@ -286,23 +395,22 @@ document.addEventListener("DOMContentLoaded", () => {
     ];
 
     navTabs.forEach(({ tab, cfg }) => {
-      if (!tab || !cfg) return;
-      const imgEl = tab.querySelector(".btn-img-asset");
-      if (!imgEl) return;
-
-      const defaultImg = cfg.defaultImg || cfg.buttonImg;
-      const hoverImg = cfg.hoverImg || cfg.buttonHoverImg;
-
-      if (tab.classList.contains("active") || tab.matches(":hover")) {
-        if (hoverImg && hoverImg.trim() !== "") {
-          imgEl.src = hoverImg;
-        }
-      } else {
-        if (defaultImg && defaultImg.trim() !== "") {
-          imgEl.src = defaultImg;
-        }
-      }
+      syncButtonImageState(tab, cfg);
     });
+  }
+
+  // ==========================================
+  // モーダル閉じるイベント登録ヘルパー
+  // ==========================================
+  function bindModalDismiss(modalEl, closeButtons, onClose) {
+    closeButtons.forEach(btn => {
+      if (btn) btn.addEventListener("click", onClose);
+    });
+    if (modalEl) {
+      modalEl.addEventListener("click", (e) => {
+        if (e.target === modalEl) onClose();
+      });
+    }
   }
 
   // ==========================================
@@ -314,9 +422,16 @@ document.addEventListener("DOMContentLoaded", () => {
     [elements.navQuiz, elements.navTuning, elements.navEncyclopedia].forEach(btn => {
       if (btn) btn.classList.remove("active");
     });
-    if (screenName === "quiz" && elements.navQuiz) elements.navQuiz.classList.add("active");
-    if (screenName === "tuning" && elements.navTuning) elements.navTuning.classList.add("active");
-    if (screenName === "encyclopedia" && elements.navEncyclopedia) elements.navEncyclopedia.classList.add("active");
+
+    // 結果画面の場合は、その結果を出したモードのナビゲーションタブをアクティブにする
+    let activeNavKey = screenName;
+    if (screenName === "result") {
+      activeNavKey = (state.latestResult && state.latestResult.mode === "free_tuning") ? "tuning" : "quiz";
+    }
+
+    if (activeNavKey === "quiz" && elements.navQuiz) elements.navQuiz.classList.add("active");
+    if (activeNavKey === "tuning" && elements.navTuning) elements.navTuning.classList.add("active");
+    if (activeNavKey === "encyclopedia" && elements.navEncyclopedia) elements.navEncyclopedia.classList.add("active");
 
     // ナビゲーションバーのタブ画像をアクティブ状態に合わせて更新
     updateNavTabImages();
@@ -415,45 +530,23 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // ★重要: 「TAP！」（リセット機能 & カスタムモーダル）
-    // ホバー・クリックで微震えし、モーダル「すべてを終わらせる？(図鑑データが完全に削除されます。)」を表示。
-    // モーダルを閉じるかリセットするまで、ホバー画像・赤色発光・微震えを完全に維持。
+    // モーダルを閉じるかリセットするまで、アクティブ画像・赤色発光・微震えを完全に維持。
     function closeResetModal() {
       if (elements.modalResetConfirm) {
         elements.modalResetConfirm.classList.add("hidden");
       }
       if (elements.btnTapReset) {
         elements.btnTapReset.classList.remove("is-shivering");
-
-        // カスタム画像ボタンの場合、ホバー状態を解除して通常画像へ戻す
-        const imgEl = elements.btnTapReset.querySelector(".btn-img-asset");
         const tapResetCfg = (typeof UI_ASSETS !== "undefined" && UI_ASSETS.buttons) ? UI_ASSETS.buttons.tapReset : null;
-        if (imgEl && tapResetCfg) {
-          const defaultImg = tapResetCfg.defaultImg || tapResetCfg.buttonImg;
-          const hoverImg = tapResetCfg.hoverImg || tapResetCfg.buttonHoverImg;
-          // モーダルを閉じた瞬間にマウスがまだボタン上にあればホバー画像を維持、離れていれば通常画像へ戻す
-          if (elements.btnTapReset.matches(":hover") && hoverImg) {
-            imgEl.src = hoverImg;
-          } else if (defaultImg) {
-            imgEl.src = defaultImg;
-          }
-        }
+        syncButtonImageState(elements.btnTapReset, tapResetCfg);
       }
     }
 
     if (elements.btnTapReset) {
       elements.btnTapReset.addEventListener("click", () => {
-        // ホバー時の状態(震えている状態・ホバー画像・赤発光)を完全に維持
         elements.btnTapReset.classList.add("is-shivering");
-
-        // カスタム画像ボタンの場合、ホバー画像を確実に適用して維持
-        const imgEl = elements.btnTapReset.querySelector(".btn-img-asset");
         const tapResetCfg = (typeof UI_ASSETS !== "undefined" && UI_ASSETS.buttons) ? UI_ASSETS.buttons.tapReset : null;
-        if (imgEl && tapResetCfg) {
-          const hoverImg = tapResetCfg.hoverImg || tapResetCfg.buttonHoverImg;
-          if (hoverImg && hoverImg.trim() !== "") {
-            imgEl.src = hoverImg;
-          }
-        }
+        syncButtonImageState(elements.btnTapReset, tapResetCfg, true);
 
         if (elements.modalResetConfirm) {
           elements.modalResetConfirm.classList.remove("hidden");
@@ -461,17 +554,7 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
 
-    if (elements.btnResetCancel) {
-      elements.btnResetCancel.addEventListener("click", closeResetModal);
-    }
-
-    if (elements.modalResetConfirm) {
-      elements.modalResetConfirm.addEventListener("click", (e) => {
-        if (e.target === elements.modalResetConfirm) {
-          closeResetModal();
-        }
-      });
-    }
+    bindModalDismiss(elements.modalResetConfirm, [elements.btnResetCancel], closeResetModal);
 
     if (elements.btnResetConfirm) {
       elements.btnResetConfirm.addEventListener("click", () => {
@@ -498,15 +581,8 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
 
-    // モーダル閉じる
-    if (elements.modalDetailClose) {
-      elements.modalDetailClose.addEventListener("click", closeModal);
-    }
-    if (elements.modalDetail) {
-      elements.modalDetail.addEventListener("click", (e) => {
-        if (e.target === elements.modalDetail) closeModal();
-      });
-    }
+    // 図鑑詳細モーダル閉じる
+    bindModalDismiss(elements.modalDetail, [elements.modalDetailClose], closeModal);
 
     // インフォメーションモーダル開閉
     function closeInfoModal() {
@@ -514,7 +590,6 @@ document.addEventListener("DOMContentLoaded", () => {
         elements.modalInfo.classList.add("hidden");
       }
     }
-
     if (elements.btnHeaderInfo) {
       elements.btnHeaderInfo.addEventListener("click", () => {
         if (elements.modalInfo) {
@@ -522,14 +597,14 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       });
     }
-    if (elements.modalInfoClose) {
-      elements.modalInfoClose.addEventListener("click", closeInfoModal);
-    }
-    if (elements.modalInfo) {
-      elements.modalInfo.addEventListener("click", (e) => {
-        if (e.target === elements.modalInfo) closeInfoModal();
-      });
-    }
+    bindModalDismiss(elements.modalInfo, [elements.modalInfoClose], closeInfoModal);
+
+    // 初回起動時 注意書きモーダル閉じる
+    bindModalDismiss(
+      elements.modalFirstVisit,
+      [elements.modalFirstVisitClose, elements.btnFirstVisitOk],
+      closeFirstVisitModal
+    );
   }
 
   // ==========================================
@@ -543,8 +618,11 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    overlay.className = "screen-fade-overlay fade-red-enter";
+    // display: none 解除直後の opacity: 0 を確定させてからフェードインを開始
+    overlay.className = "screen-fade-overlay";
     overlay.classList.remove("hidden");
+    void overlay.offsetWidth;
+    overlay.classList.add("fade-red-enter");
 
     setTimeout(() => {
       onTransition();
@@ -552,8 +630,8 @@ document.addEventListener("DOMContentLoaded", () => {
       setTimeout(() => {
         overlay.classList.add("hidden");
         overlay.className = "screen-fade-overlay";
-      }, 350);
-    }, 300);
+      }, 600); // .fade-red-leave の transition 秒数(0.6s)に合わせる
+    }, 600); // .fade-red-enter の transition 秒数(0.8s)に合わせる
   }
 
   // ==========================================
@@ -647,7 +725,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // ★重要要件: 「どちらとも言えない(3)」を選択し続けている間は true、一度でもそれ以外の選択肢を選んだら false
     state.allNeutral = Object.values(state.answers).every(v => v === 3);
-    
+
     const choiceButtons = elements.quizChoicesContainer.querySelectorAll(".choice-btn");
     choiceButtons.forEach((btn, idx) => {
       if (ANSWER_CHOICES[idx].value === value) {
@@ -766,7 +844,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const resultType = determineResultType(levels, raw, context);
     const unlockRes = storageManager.unlockType(resultType.id, mode);
-    
+
     storageManager.saveHistory({
       mode: mode,
       resultTypeId: resultType.id,
@@ -819,7 +897,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const lvlInfo = LEVEL_LABELS[lvl];
 
       const item = document.createElement("div");
-      item.className = "param-result-card";
+      item.className = "param-result-card sub-panel";
       item.innerHTML = `
         <div class="param-result-header">
           <span class="param-result-title">${getParamIconHtml(key)} ${def.name}</span>
@@ -864,7 +942,7 @@ document.addEventListener("DOMContentLoaded", () => {
           <span>5 (極高)</span>
         </div>
         <!-- 段階ごとのフレーバーテキスト -->
-        <div class="tuning-flavor-box" id="flavor-${key}">${initialFlavor}</div>
+        <div class="tuning-flavor-box quote-panel" id="flavor-${key}">${initialFlavor}</div>
       `;
 
       elements.tuningSlidersContainer.appendChild(row);
@@ -911,7 +989,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (state.filterEncyclopedia === "locked" && isUnlocked) return;
 
       const card = document.createElement("div");
-      card.className = `encyclopedia-card ${isUnlocked ? 'unlocked' : 'locked'}`;
+      card.className = `encyclopedia-card card-panel ${isUnlocked ? "unlocked" : "locked"}`;
 
       if (isUnlocked) {
         // ★要件: 取得回数は集計・表示しなくて良い
@@ -944,13 +1022,44 @@ document.addEventListener("DOMContentLoaded", () => {
 
       elements.encyclopediaGrid.appendChild(card);
     });
+
+    // ★図鑑をすべて埋めたら、図鑑画面の右下（No.19の右側右寄せ／スマホ版はNo.19の直下）に画像を表示
+    const isAllUnlocked = RESULT_TYPES.length > 0 && RESULT_TYPES.every(type => !!unlockedMap[type.id]);
+    if (isAllUnlocked && state.filterEncyclopedia !== "locked") {
+      const completeCfg = (typeof UI_ASSETS !== "undefined" && UI_ASSETS.encyclopediaComplete)
+        ? UI_ASSETS.encyclopediaComplete
+        : null;
+      const completeImgSrc = (completeCfg && completeCfg.image) ? completeCfg.image.trim() : "";
+
+      const slot = document.createElement("div");
+      slot.className = "encyclopedia-complete-slot";
+      slot.id = "encyclopedia-complete-slot";
+
+      if (completeImgSrc !== "") {
+        const img = document.createElement("img");
+        img.src = completeImgSrc;
+        img.alt = (completeCfg && completeCfg.alt) || "図鑑コンプリート記念画像";
+        img.className = "encyclopedia-complete-img";
+        applyCustomImageDimensions(img, completeCfg);
+        slot.appendChild(img);
+      } else {
+        slot.innerHTML = `
+          <div class="encyclopedia-complete-fallback">
+            👑 COMPLETE!
+            <span class="encyclopedia-complete-fallback-sub">data.js の UI_ASSETS.encyclopediaComplete.image で画像を表示できます</span>
+          </div>
+        `;
+      }
+
+      elements.encyclopediaGrid.appendChild(slot);
+    }
   }
 
   // ==========================================
   // 詳細モーダル表示 (回数非表示 & 取得方法連動シェア対応)
   // ==========================================
   function openDetailModal(type, unlockInfo) {
-    const formattedDate = unlockInfo.unlockedAt 
+    const formattedDate = unlockInfo.unlockedAt
       ? new Date(unlockInfo.unlockedAt).toLocaleString("ja-JP")
       : "不明";
 
@@ -964,7 +1073,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <p class="modal-subtitle">${type.subtitle}</p>
       </div>
 
-      <div class="modal-quote">
+      <div class="modal-quote quote-panel">
         ${type.quote}
       </div>
 
@@ -1027,7 +1136,7 @@ document.addEventListener("DOMContentLoaded", () => {
     window.open(twitterUrl, "_blank");
   }
 
-  function showToast(message, duration = 3000, toastType) {
+  function showToast(message, duration = 3000, toastType = "toast-message") {
     const toast = document.createElement("div");
     toast.className = toastType;
     toast.textContent = message;

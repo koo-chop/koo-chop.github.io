@@ -14,6 +14,7 @@ const STORAGE_KEYS = {
 
 class QuizStorage {
   constructor() {
+    this.isFirstVisit = false;
     this.userId = this.initUserId();
   }
 
@@ -22,6 +23,7 @@ class QuizStorage {
     try {
       let id = localStorage.getItem(STORAGE_KEYS.USER_ID);
       if (!id) {
+        this.isFirstVisit = true;
         if (typeof crypto !== "undefined" && crypto.getRandomValues) {
           id = "usr_" + ([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g, c =>
             (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16)
@@ -35,8 +37,14 @@ class QuizStorage {
       return id;
     } catch (e) {
       console.warn("LocalStorage access failed; using in-memory session ID", e);
+      this.isFirstVisit = true;
       return "usr_temp_" + Math.random().toString(36).substring(2, 10);
     }
+  }
+
+  // 初回起動（今回初めてユーザーIDを作成したか）を返す
+  isNewUser() {
+    return this.isFirstVisit;
   }
 
   getUserId() {

@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@500;600;700&family=Kaisei+Decol:wght@400;500;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@500;600;700&family=Kaisei+Decol:wght@400;500;700&family=New+Tegomin&display=swap"
     rel="stylesheet">
 </head>
 
@@ -28,7 +28,8 @@
             <p class="header-subtitle">でびるコネクショん二次創作診断ゲーム</p>
           </div>
         </div>
-        <button type="button" class="btn-header-info" id="btn-header-info" title="インフォメーション・クレジット" aria-label="インフォメーション">
+        <button type="button" class="btn-header-info" id="btn-header-info" title="インフォメーション・クレジット"
+          aria-label="インフォメーション">
           i
         </button>
       </div>
@@ -55,7 +56,7 @@
 
       <!-- 1. 狂信タイプ診断画面 -->
       <section id="screen-quiz" class="screen-section">
-        <div class="quiz-card">
+        <div class="quiz-card card-panel">
           <div class="quiz-progress-header">
             <span class="quiz-step-badge" id="quiz-progress-text">第 1 問 / 全 16 問</span>
             <span class="quiz-instruction">直感で最も近いものを選んでください</span>
@@ -83,7 +84,7 @@
               次の質問へ ❯
             </button>
             <button type="button" class="btn btn-danger btn-pulse hidden" id="btn-submit-quiz">
-              🩸 結果を判定し図鑑に記録する
+              結果を判定し図鑑に記録する
             </button>
           </div>
         </div>
@@ -91,8 +92,8 @@
 
       <!-- 2. 診断結果画面 -->
       <section id="screen-result" class="screen-section hidden">
-        <div class="result-card">
-          <div class="result-new-badge hidden" id="result-new-badge">✨ NEW! 図鑑に新登録されました！</div>
+        <div class="result-card card-panel">
+          <div class="result-new-badge hidden" id="result-new-badge">NEW! 図鑑に新登録されました！</div>
 
           <div class="result-badge-row">
             <span class="rarity-badge" id="result-rarity">RARITY: SSR [No.01]</span>
@@ -104,17 +105,17 @@
             <div class="result-subtitle" id="result-subtitle">狂気を纏いし混沌の体現者</div>
           </div>
 
-          <div class="result-quote-box">
+          <div class="result-quote-box quote-panel">
             <p id="result-quote">「ご覧ください我が主よ……」</p>
           </div>
 
-          <div class="result-desc-box">
-            <h3 class="result-section-title">【狂信者特性】</h3>
+          <div class="result-desc-box sub-panel">
+            <h3 class="result-section-title">【特性】</h3>
             <p id="result-description">説明文...</p>
           </div>
 
           <div class="result-params-section">
-            <h3 class="result-section-title">【あなたの算出パラメータ】</h3>
+            <h3 class="result-section-title">【狂信ステータス】</h3>
             <div class="result-params-grid" id="result-params-list">
               <!-- JavaScriptで動的生成 -->
             </div>
@@ -122,10 +123,10 @@
 
           <div class="result-actions">
             <button type="button" class="btn btn-primary" id="btn-go-encyclopedia-from-result">
-              📖 狂信者図鑑で確認する
+              狂信図鑑へ
             </button>
             <button type="button" class="btn btn-secondary" id="btn-retry-quiz">
-              🔄 はじめから
+              はじめから
             </button>
             <button type="button" class="btn btn-share" id="btn-share-twitter">
               𝕏 結果をシェア
@@ -137,19 +138,20 @@
       <!-- 3. オリ狂を作ろう (パラメータ自由調整モード) 画面 -->
       <section id="screen-tuning" class="screen-section hidden">
         <div class="tuning-intro">
-          <h2>🎛️ オリ狂を作ろう</h2>
-          <p>各パラメータスライダーを自由に動かして、自分だけの狂信者タイプ（オリ狂）を召喚できます。<br>
-            「オリ狂を召喚＆図鑑に記録」を押すと、指定したパラメータに応じたタイプが判定され、図鑑に登録されます。</p>
+          <h2 class="screen-heading"><span class="screen-title-icon"
+              id="screen-icon-tuning">🎛️</span><span>オリ狂を作ろう</span></h2>
+          <p>各ステータススライダーを自由に動かして、自分だけのオリ狂を作ろう！<br>
+            「オリ狂を召喚＆図鑑に記録」を押すと、指定したステータスに応じたタイプが判定され、図鑑に登録されるぞ。</p>
         </div>
 
-        <div class="tuning-card">
+        <div class="tuning-card card-panel">
           <div id="tuning-sliders-container">
             <!-- JavaScriptでスライダーを動的生成 -->
           </div>
 
           <div class="tuning-action-area">
             <button type="button" class="btn btn-danger btn-lg btn-pulse" id="btn-submit-tuning">
-              🩸 オリ狂を召喚 ＆ 図鑑に記録
+              オリ狂を召喚 ＆ 図鑑に記録
             </button>
           </div>
         </div>
@@ -159,11 +161,13 @@
       <section id="screen-encyclopedia" class="screen-section hidden">
         <div class="encyclopedia-header">
           <div class="encyclopedia-title-group">
-            <h2>📖 悪魔狂信者 図鑑</h2>
-            <p>診断や自由調整で発見した狂信者タイプが記録されます。全種類の発見を目指しましょう。</p>
+            <h2 class="screen-heading"><span class="screen-title-icon"
+                id="screen-icon-encyclopedia">📖</span><span>狂信図鑑</span></h2>
+            <p>診断や自由調整で発見した狂信者タイプが記録されるぞ。<br>
+              目指せ狂信図鑑コンプリート！</p>
           </div>
 
-          <div class="encyclopedia-progress-box">
+          <div class="encyclopedia-progress-box card-panel">
             <div class="progress-info-row">
               <span id="encyclopedia-rate-text">発見状況: 0 / 19 種 (0%)</span>
             </div>
@@ -188,19 +192,19 @@
 
     </main>
 
-    <!-- モーダル詳細ウィンドウ (図鑑詳細) -->
+    <!-- モーダル1: 図鑑詳細ウィンドウ -->
     <div id="modal-detail" class="modal-overlay hidden">
-      <div class="modal-content">
-        <button type="button" class="modal-close" id="modal-detail-close">✕</button>
+      <div class="modal-content card-panel">
+        <button type="button" class="modal-close" id="modal-detail-close" aria-label="閉じる">✕</button>
         <div id="modal-detail-body">
           <!-- 動的生成 -->
         </div>
       </div>
     </div>
 
-    <!-- リセット確認用カスタムモーダル -->
+    <!-- モーダル2: TAPリセット確認用カスタムモーダル -->
     <div id="modal-reset-confirm" class="modal-overlay hidden">
-      <div class="modal-content modal-content-sm modal-content-tap">
+      <div class="modal-content card-panel modal-content-sm modal-content-tap">
         <div class="modal-reset-body">
           <p class="modal-reset-text">
             すべてを終わらせる？<br>
@@ -208,24 +212,22 @@
           </p>
           <div class="modal-reset-actions">
             <button type="button" class="btn btn-danger common-frame-border" id="btn-reset-confirm">うなずく</button>
-          </div>
-          <div class="modal-reset-actions">
             <button type="button" class="btn btn-secondary common-frame-border" id="btn-reset-cancel">・・・</button>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- インフォメーション・クレジットモーダル -->
+    <!-- モーダル3: インフォメーション・クレジットモーダル -->
     <div id="modal-info" class="modal-overlay hidden">
-      <div class="modal-content modal-content-info">
+      <div class="modal-content card-panel modal-content-info">
         <button type="button" class="modal-close" id="modal-info-close" aria-label="閉じる">✕</button>
-        <div class="modal-info-body">
-          <h2 class="modal-info-title">INFORMATION</h2>
+        <div class="modal-info-body modal-body-stack">
+          <h2 class="modal-header-title modal-info-title">INFORMATION</h2>
 
           <div class="modal-info-section">
             <h3>クレジット</h3>
-            <ul class="modal-info-list">
+            <ul class="modal-info-list sub-panel">
               <li><span class="info-label">制作</span><span class="info-value">Google Antigravityを使用</span></li>
               <li><span class="info-label">イラスト</span><span class="info-value">山鳥こー</span></li>
             </ul>
@@ -233,7 +235,7 @@
 
           <div class="modal-info-section">
             <h3>フォントクレジット</h3>
-            <ul class="modal-info-font-list">
+            <ul class="modal-info-font-list sub-panel">
               <li>
                 <strong>Kaisei Decol</strong><br>
                 <span class="info-font-sub">Fontworks Inc. / Google Fonts (SIL Open Font License 1.1)</span>
@@ -249,10 +251,27 @@
             <h3>不具合報告・お問い合わせ</h3>
             <p class="modal-info-note">不具合報告等はこちらへ</p>
             <div class="modal-info-x-action">
-              <a href="https://x.com/koo_chop" target="_blank" rel="noopener noreferrer" class="btn btn-share btn-info-x" id="btn-info-x-link">
+              <a href="https://x.com/koo_chop" target="_blank" rel="noopener noreferrer"
+                class="btn btn-share btn-info-x" id="btn-info-x-link">
                 𝕏 (@koo_chop) を開く
               </a>
             </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- モーダル4: 初回起動時 注意書きモーダル (文言は data.js の FIRST_VISIT_NOTICE で編集可能) -->
+    <div id="modal-first-visit" class="modal-overlay hidden">
+      <div class="modal-content card-panel modal-content-notice">
+        <button type="button" class="modal-close" id="modal-first-visit-close" aria-label="閉じる">✕</button>
+        <div class="modal-notice-body modal-body-stack">
+          <h2 class="modal-header-title modal-notice-title" id="modal-first-visit-title">ご利用にあたっての注意書き</h2>
+          <div class="modal-notice-content sub-panel" id="modal-first-visit-content">
+            <!-- data.js の FIRST_VISIT_NOTICE.paragraphs から自動生成 -->
+          </div>
+          <div class="modal-notice-actions">
+            <button type="button" class="btn btn-primary" id="btn-first-visit-ok">うなずく</button>
           </div>
         </div>
       </div>
@@ -268,8 +287,7 @@
           TAP！
         </button>
       </div>
-      <p>© 2026 悪魔狂信者タイプ診断 | 個人制作・二次創作Webゲーム</p>
-      <p class="footer-sub">診断方式: 係数足し引き加算 & 5段階丸め込み条件判定</p>
+      <p>© 2026 狂信タイプ診断 | でびるコネクショん二次創作</p>
     </footer>
   </div>
 

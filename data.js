@@ -9,74 +9,98 @@
 // 0. システム画像アセット設定 (タイトルロゴ、タブアイコン、ボタン画像など)
 // 画像パス（例: "assets/images/title_logo.png"）を指定すると画像表示に切り替わります。
 // 空文字 "" の場合は、テキストや標準の絵文字アイコンが表示されます。
-// ボタン画像は通常時（defaultImg）とホバー時（hoverImg）で画像を切り替え可能です。
+// ボタン画像は通常時（defaultImg）とアクティブ時（activeImg: ホバー・タップ・選択・維持時）で切り替え可能です。
 // ==========================================================================
 const UI_ASSETS = {
-  // システムタイトル (空文字ならテキスト「悪魔狂信者タイプ診断」)
+  // システムタイトル (空文字ならテキスト「狂信タイプ診断」)
   titleImage: "", // 例: "assets/images/title_logo.png"
+  // ヘッダータイトル左のアイコン画像 (空文字なら絵文字「🩸」)
+  headerIcon: "assets/icon/header.png", // 例: "assets/images/header_icon.png"
 
   // ナビゲーションタブ
   tabs: {
     quiz: {
-      icon: "",          // タブタイトルの横のアイコン画像 (例: "assets/images/tab_quiz_icon.png")
-      buttonImg: "assets/button/test_tab.png",      // タブボタン全体を画像にする場合 (例: "assets/images/tab_btn_quiz.png")
-      buttonHoverImg: "assets/button/test_tab_hover.png"  // タブボタンのホバー時画像
+      icon: "",                                           // タブタイトルの横のアイコン画像 (例: "assets/images/tab_quiz_icon.png")
+      buttonImg: "assets/button/typetest_inactive.png",            // タブボタン全体を画像にする場合 (通常時)
+      buttonActiveImg: "assets/button/typetest_active.png" // タブボタンのアクティブ時（表示中・ホバー・タップ時）画像
     },
     tuning: {
-      icon: "",          // 例: "assets/images/tab_tuning_icon.png"
-      buttonImg: "assets/button/test_tab.png",
-      buttonHoverImg: "assets/button/test_tab_hover.png"
+      icon: "assets/icon/makeorifana.png",                                           // 例: "assets/images/tab_tuning_icon.png"
+      buttonImg: "assets/button/makeorifana_inactive.png",
+      buttonActiveImg: "assets/button/makeorifana_active.png"
     },
     encyclopedia: {
-      icon: "",          // 例: "assets/images/tab_encyclopedia_icon.png"
-      buttonImg: "assets/button/test_tab.png",
-      buttonHoverImg: "assets/button/test_tab_hover.png"
+      icon: "assets/icon/encyclopedia.png",                                           // 例: "assets/images/tab_encyclopedia_icon.png"
+      buttonImg: "assets/button/encyclopedia_inactive.png",
+      buttonActiveImg: "assets/button/encyclopedia_active.png"
     }
   },
 
-  // 各種主要アクションボタン (通常時とホバー時で画像切り替え可能、デフォルトは原寸表示。width/height等の指定も可能)
+  // 各種主要アクションボタン (通常時とアクティブ時で画像切り替え可能、デフォルトは原寸表示。width/height等の指定も可能)
   buttons: {
     // 狂信タイプ診断: 結果表示ボタン
     submitQuiz: {
-      defaultImg: "",     // 例: "assets/images/btn_submit_quiz.png"
-      hoverImg: ""        // 例: "assets/images/btn_submit_quiz_hover.png"
+      defaultImg: "", // 例: "assets/images/btn_submit_quiz.png"
+      activeImg: ""   // 例: "assets/images/btn_submit_quiz_active.png"
     },
     // オリ狂を作ろう: 召喚ボタン
     submitTuning: {
-      defaultImg: "",     // 例: "assets/images/btn_submit_tuning.png"
-      hoverImg: ""
+      defaultImg: "", // 例: "assets/images/btn_submit_tuning.png"
+      activeImg: ""
     },
     // 結果画面: はじめからボタン
     retryQuiz: {
-      defaultImg: "",     // 例: "assets/images/btn_retry.png"
-      hoverImg: ""
+      defaultImg: "", // 例: "assets/images/btn_retry.png"
+      activeImg: ""
     },
     // 結果画面: 図鑑で確認するボタン
     goEncyclopedia: {
-      defaultImg: "",     // 例: "assets/images/btn_view_encyclopedia.png"
-      hoverImg: ""
+      defaultImg: "", // 例: "assets/images/btn_view_encyclopedia.png"
+      activeImg: ""
     },
     // TAP! リセットボタン
     tapReset: {
-      defaultImg: "assets/button/TAP.png",     // 例: "assets/images/btn_tap_reset.png"
-      hoverImg: "assets/button/TAP_hover.png"
+      defaultImg: "assets/button/TAP.png",
+      activeImg: "assets/button/TAP_hover.png"
     },
     // ヘッダー: インフォメーションボタン
     headerInfo: {
-      defaultImg: "",     // 例: "assets/button/info.png"
-      hoverImg: ""        // 例: "assets/button/info_hover.png"
+      defaultImg: "", // 例: "assets/button/info.png"
+      activeImg: ""   // 例: "assets/button/info_active.png"
     }
   },
 
   // ★狂信タイプ診断の選択肢 ＆ TAP確認モーダルボタン（うなずく／・・・）共通のボーダー画像設定 (border-image)
   choiceBorderImage: {
-    source: "assets/button/option.png",          // 通常時ボーダー画像パス
-    hoverSource: "assets/button/option_selected.png", // ホバー時・選択状態時のボーダー画像パス
-    slice: "39",                                 // スライスの設定（例: 16 または "16 fill"）
-    width: "30px",                               // 枠線の太さ（例: "8px" または 8）
-    repeat: "round",                             // repeat | round | stretch
-    outset: "14px"                               // アウトセット
+    source: "assets/button/option.png",               // 通常時ボーダー画像パス
+    activeSource: "assets/button/option_selected.png", // アクティブ時（選択状態・ホバー・タップ時）のボーダー画像パス
+    slice: "39",                                      // スライスの設定（例: 39 または "39 fill"）
+    width: "30px",                                    // 枠線の太さ（例: "30px" または 30）
+    repeat: "round",                                  // repeat | round | stretch
+    outset: "14px"                                    // アウトセット
+  },
+
+  // ★図鑑コンプリート（全19種解放）時に図鑑画面の右下（No.19の右側右寄せ／スマホはNo.19直下）へ表示する画像
+  encyclopediaComplete: {
+    image: "", // 例: "assets/images/encyclopedia_complete.png"
+    alt: "図鑑コンプリート記念画像"
+    // width: 220, // 必要に応じてサイズ指定も可能（未指定時は原寸・max-width: 100%）
   }
+};
+
+// ==========================================================================
+// 0-2. 初回起動時（初めてユーザーIDを作成するとき）に表示する注意書きモーダル設定
+// ★タイトル・本文・ボタン文言はここから自由に書き換えられます。
+//   paragraphs 配列の要素が1段落ずつ表示されます（文字列内の \n も改行になります）。
+// ==========================================================================
+const FIRST_VISIT_NOTICE = {
+  title: "ご利用にあたっての注意書き",
+  paragraphs: [
+    "本サイトは「でびるコネクショん」の非公式・個人制作による二次創作性格診断ゲームです。\n公式様および関係者様とは一切関係ございません。",
+    "診断結果や図鑑の収集データは、お使いのブラウザ（LocalStorage）に自動保存されます。\nブラウザのキャッシュ削除やシークレットモード等ではデータが消去される場合がありますのでご注意ください。",
+    "※この注意文は data.js の FIRST_VISIT_NOTICE から自由に書き換えられます。"
+  ],
+  buttonText: "理解してはじめる"
 };
 
 // 1. 診断パラメータ定義 (各 0〜100)
@@ -85,53 +109,53 @@ const UI_ASSETS = {
 const PARAMETERS = {
   faith: {
     id: "faith",
-    name: "悪魔への信仰度",
-    description: "悪魔や深淵の存在に魂を捧げる覚悟と盲信の深さ",
+    name: "信仰度",
+    description: "かの大悪魔に魂を捧げる覚悟と盲信の深さ。",
     color: "#e63946",
     icon: "🩸",
-    imageUrl: "" // 例: "assets/images/param_faith.png"
+    imageUrl: "assets/icon/faith.png" // 例: "assets/images/param_faith.png"
   },
   curiosity: {
     id: "curiosity",
     name: "好奇心",
-    description: "未知の禁忌や隠された真実を知りたいという飽くなき欲求",
+    description: "未知の禁忌や隠された真実を知りたいという飽くなき欲求。",
     color: "#a855f7",
     icon: "👁️",
-    imageUrl: ""
+    imageUrl: "assets/icon/curiosity.png"
   },
   happiness: {
     id: "happiness",
     name: "幸福度",
-    description: "自身の現状や狂気的な境遇に対する満足感と高揚感",
+    description: "自身の現状や狂気的な境遇に対する満足感と高揚感。",
     color: "#eab308",
     icon: "✨",
-    imageUrl: ""
+    imageUrl: "assets/icon/happiness.png"
   },
   ethicsCollapse: {
     id: "ethicsCollapse",
-    name: "倫理感の崩壊度",
-    description: "世間の道徳や人道を平然と踏み越える異常性の度合い",
+    name: "倫理感の欠如",
+    description: "世間の道徳や人道を平然と踏み越える異常性の度合い。",
     color: "#6b7280",
     icon: "💀",
-    imageUrl: ""
+    imageUrl: "assets/icon/ethicless.png"
   },
   godAffection: {
     id: "godAffection",
-    name: "奇跡の力を与えた神への好感度",
-    description: "悪魔とは対極にある光や神聖なる存在に対する親愛・未練",
-    color: "#38bdf8",
+    name: "エメラルド色の神",
+    description: "\"神\"への愛の度合い。どう見ても赤色にしか見えない。",
+    color: "#38f8b8ff",
     icon: "🕊️",
-    imageUrl: ""
+    imageUrl: "assets/icon/akawaka.png"
   }
 };
 
 // 2. 回答の5段階定義と乗数 (係数)
 const ANSWER_CHOICES = [
-  { value: 1, label: "全く当てはまらない", multiplier: -1.0 },
-  { value: 2, label: "あまり当てはまらない", multiplier: -0.5 },
-  { value: 3, label: "どちらともいえない", multiplier: 0.0 },
+  { value: 5, label: "よく当てはまる", multiplier: 1.0 },
   { value: 4, label: "やや当てはまる", multiplier: 0.5 },
-  { value: 5, label: "よく当てはまる", multiplier: 1.0 }
+  { value: 3, label: "どちらともいえない", multiplier: 0.0 },
+  { value: 2, label: "あまり当てはまらない", multiplier: -0.5 },
+  { value: 1, label: "全く当てはまらない", multiplier: -1.0 }
 ];
 
 // 3. 診断質問リスト (全16問)
@@ -229,11 +253,11 @@ function getLevel(score) {
 }
 
 const LEVEL_LABELS = {
-  1: { text: "極低 (E)", badge: "E", stars: "★☆☆☆☆" },
-  2: { text: "低 (D)", badge: "D", stars: "★★☆☆☆" },
-  3: { text: "中 (C)", badge: "C", stars: "★★★☆☆" },
-  4: { text: "高 (B)", badge: "B", stars: "★★★★☆" },
-  5: { text: "極高 (A)", badge: "A", stars: "★★★★★" }
+  1: { text: "極低", badge: "E", stars: "★☆☆☆☆" },
+  2: { text: "低", badge: "D", stars: "★★☆☆☆" },
+  3: { text: "中", badge: "C", stars: "★★★☆☆" },
+  4: { text: "高", badge: "B", stars: "★★★★☆" },
+  5: { text: "極高", badge: "A", stars: "★★★★★" }
 };
 
 // 5段階レベルから内部スコア(0〜100)への変換定義 (オリ狂を作ろうモードで使用)
@@ -248,32 +272,32 @@ const LEVEL_TO_RAW_MAP = {
 // 5. 各パラメータの段階別フレーバーテキスト (オリ狂を作ろうモード用)
 const PARAM_FLAVOR_TEXTS = {
   faith: {
-    1: "「悪魔など妄想か単なる道具。魂を捧げる気など毛頭ない。」",
-    2: "「敬意は払うが、信仰と呼べるほどではない。常に距離を置く。」",
-    3: "「主の力を認め畏怖を抱く。標準的な信徒としての敬虔さ。」",
-    4: "「我が主の御意志こそ我が道。闇の深さに日々魅了されている。」",
-    5: "「我が命、我が魂のすべてを主へ！ この身は主の器にして尖兵也！」"
+    1: "上辺だけ。目的は他にある。",
+    2: "主への疑念が拭えない。本当にこのまま信仰し続けるべきなのか？",
+    3: "基本的に信仰している。しかし何かきっかけがあれば揺らぐかもしれない。",
+    4: "何よりも主に付き従うことに喜びを感じる。自身の意志を持つことに恐怖すら感じる。",
+    5: "「主がおわしてようやく私は肺を膨らませられるのです。主がおわしてようやく私は二つの足を地に付けて歩めるのです。」"
   },
   curiosity: {
-    1: "「知らぬが仏。禁忌の書など開く気も起きない、平穏が一番。」",
-    2: "「怪異の存在は知っているが、自ら首を突っ込む気はない。」",
-    3: "「多少の神秘には興味があるが、常識の範囲内で満足する。」",
-    4: "「封印された知識や禁術の構造……知りたい、もっと触れたい。」",
-    5: "「たとえ脳が沸騰しようと構わぬ！ 深淵の真理を暴き尽くすのだ！」"
+    1: "知らないものには触れたくない。特にその後なにか恐ろしいことが待っているのなら……。",
+    2: "危険を冒してまで未知に触れようとするのは正気じゃないと思っている。",
+    3: "開けるなと言われたら開けたくなるのは一般的だろう。",
+    4: "「今日はここまで……あ、やっぱこれ気になるからもうちょい……あ、これも気になるああ待って待って」",
+    5: "見逃したものがあるかもしれないまま死ぬなんてありえない！！死んだほうがマシだ！！"
   },
   happiness: {
-    1: "「世界も我が身も呪わしい。生きていること自体が果てしない苦痛。」",
-    2: "「日々に満ち足りたものはなく、重苦しい虚無が胸を満たしている。」",
-    3: "「良くも悪くも平凡。日々の生活に小さな波風が立つ程度。」",
-    4: "「悪魔との契約や今の狂気的な環境が、思いのほか心地よい。」",
-    5: "「あはは！ 至高の歓喜！ 破滅も苦痛も甘美なる祝福に思える！」"
+    1: "「どうしてこんなことになってしまったんだろう……。逃げたい。逃げたい。逃げたい。逃げなきゃ。」",
+    2: "目の前で起こる物事全てが心をすり抜けていくようだ。一方虚空からは得体のしれない不安と焦りが背筋に這い寄ってくる。",
+    3: "この環境で普通でいられるのは普通でないと思う。",
+    4: "未来への展望を思い浮かべてはワクワクしてしまう。どうやら未来があると思っているらしい。",
+    5: "「今までで一番幸せ！！」"
   },
   ethicsCollapse: {
-    1: "「人としての道徳や他者の命を尊ぶ心は、絶対に手放したくない。」",
-    2: "「世間の常識を重んじ、非人道的な行いには強い躊躇いを覚える。」",
+    1: "信号無視したら1ヶ月は罪悪感で落ち込む。",
+    2: "",
     3: "「状況によっては多少の嘘もやむを得ないが、常識の範疇。」",
-    4: "「大義や自らの欲望のためなら、他人の犠牲を平然と選べる。」",
-    5: "「善悪など幻影に過ぎない。命も道徳も踏み躙るためにあるのだ。」"
+    4: "理由があれば他人の犠牲もやむなし。",
+    5: "「悪いことってなんで悪いことなの？ロードすれば全部元通りにできるのに……。」"
   },
   godAffection: {
     1: "「神など滅びよ。光の偽善を見るだけで胸焼けと憎悪が込み上げる。」",
