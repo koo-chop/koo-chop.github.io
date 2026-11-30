@@ -48,6 +48,20 @@
   --color-matte-gold: #ae9475;
   --color-dark-btn: #2a273a;
 
+  /* レア度別カラー (FR / SSR / SR / R / N) */
+  --rarity-color-fr: #ef4444;       /* FR: 赤色（明るめ） */
+  --rarity-color-ssr: #eab308;      /* SSR: 金色 */
+  --rarity-color-sr: #cbd5e1;       /* SR: 銀色 */
+  --rarity-color-r: #a855f7;        /* R: 紫 */
+  --rarity-color-n: #38bdf8;        /* N: 水色 */
+
+  /* レア度バッジ文字色（明るい背景色でも読みやすく調整可能） */
+  --rarity-badge-text-fr: #ffffff;
+  --rarity-badge-text-ssr: #1b1926;
+  --rarity-badge-text-sr: #1b1926;
+  --rarity-badge-text-r: #ffffff;
+  --rarity-badge-text-n: #1b1926;
+
   /* アクティブ・発光トークン (ホバー / タップ / 選択用) */
   --active-border-color: #ef4444;
   --active-border-color-strong: #f87171;
@@ -703,14 +717,41 @@ body {
   margin-bottom: 8px;
 }
 
+/* レア度別テーマ変数クラス */
+.rarity-fr {
+  --rarity-color: var(--rarity-color-fr);
+  --rarity-badge-text: var(--rarity-badge-text-fr);
+}
+
+.rarity-ssr {
+  --rarity-color: var(--rarity-color-ssr);
+  --rarity-badge-text: var(--rarity-badge-text-ssr);
+}
+
+.rarity-sr {
+  --rarity-color: var(--rarity-color-sr);
+  --rarity-badge-text: var(--rarity-badge-text-sr);
+}
+
+.rarity-r {
+  --rarity-color: var(--rarity-color-r);
+  --rarity-badge-text: var(--rarity-badge-text-r);
+}
+
+.rarity-n {
+  --rarity-color: var(--rarity-color-n);
+  --rarity-badge-text: var(--rarity-badge-text-n);
+}
+
 .rarity-badge {
   font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.08em;
   padding: 3px 8px;
   border-radius: 4px;
-  border: 1px solid;
+  border: 1px solid var(--rarity-color, var(--border-strong));
   background-color: var(--bg-card-secondary);
+  color: var(--rarity-color, #ffffff);
 }
 
 .result-visual-area {
@@ -727,8 +768,6 @@ body {
 }
 
 .result-avatar-size .avatar-img {
-  width: 96px;
-  height: 96px;
   object-fit: contain;
   display: block;
 }
@@ -1090,7 +1129,8 @@ body {
   font-weight: 800;
   padding: 2px 6px;
   border-radius: 4px;
-  color: #ffffff;
+  background-color: var(--rarity-color, var(--color-purple));
+  color: var(--rarity-badge-text, #ffffff);
 }
 
 .locked-badge {
@@ -1098,16 +1138,32 @@ body {
   color: #9ca3af;
 }
 
+.card-main-row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 10px;
+  margin-left: 10px;
+}
+
 .card-avatar {
-  margin-bottom: 6px;
+  flex-shrink: 0;
   min-height: 48px;
   display: flex;
   align-items: center;
+  justify-content: center;
+}
+
+.card-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 .card-avatar-size .avatar-img {
-  width: 48px;
-  height: 48px;
+  width: 100px;
+  height: 100px;
   object-fit: contain;
   display: block;
 }
@@ -1127,13 +1183,16 @@ body {
   font-weight: 700;
   color: var(--text-muted);
   letter-spacing: 0.05em;
+  padding-right: 42px;
 }
 
 .card-title {
   font-size: 1.05rem;
   font-weight: 800;
   color: #ffffff;
-  margin: 2px 0;
+  margin: 8px 0;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
 }
 
 .locked-title {
@@ -1141,15 +1200,17 @@ body {
 }
 
 .card-subtitle {
-  font-size: 0.75rem;
+  font-family: var(--font-family-sub);
+  font-size: 0.6rem;
   color: var(--color-gold);
-  margin-bottom: 10px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
 }
 
 .card-hint {
   font-size: 0.75rem;
   color: var(--text-sub);
-  margin-top: 6px;
+  margin-bottom: 10px;
   line-height: 1.4;
   background-color: var(--bg-card-secondary);
   padding: 5px 8px;
@@ -1177,9 +1238,8 @@ body {
   font-weight: 700;
 }
 
-/* 図鑑コンプリート記念画像（右下：No.19の右側右寄せ／スマホはNo.19の直下） */
+/* 図鑑コンプリート記念画像（右下：PC3列時はNo.20の右側右寄せ／スマホはNo.20の直下） */
 .encyclopedia-complete-slot {
-  grid-column: 2 / -1;
   display: flex;
   align-items: flex-end;
   justify-content: flex-end;
@@ -1316,8 +1376,8 @@ body {
 }
 
 .modal-avatar-size .avatar-img {
-  width: 90px;
-  height: 90px;
+  width: 200px;
+  height: 200px;
   object-fit: contain;
   display: block;
 }
@@ -1332,6 +1392,7 @@ body {
   font-weight: 800;
   letter-spacing: 0.05em;
   margin-bottom: 2px;
+  color: var(--rarity-color, #ffffff);
 }
 
 .modal-title {
@@ -1341,7 +1402,8 @@ body {
 }
 
 .modal-subtitle {
-  font-size: 0.88rem;
+  font-family: var(--font-family-sub);
+  font-size: 0.7rem;
   color: var(--color-gold);
 }
 
@@ -1746,6 +1808,13 @@ body {
 /* ==========================================================================
    9. レスポンシブ対応
    ========================================================================== */
+@media (max-width: 809px) {
+  .encyclopedia-complete-slot {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+  }
+}
+
 @media (max-width: 640px) {
   .app-wrapper {
     padding: 10px 12px 28px;

@@ -80,7 +80,7 @@ const UI_ASSETS = {
     outset: "14px"                                    // アウトセット
   },
 
-  // ★図鑑コンプリート（全19種解放）時に図鑑画面の右下（No.19の右側右寄せ／スマホはNo.19直下）へ表示する画像
+  // ★図鑑コンプリート（全20種解放）時に図鑑画面の右下（No.20の右側右寄せ／スマホはNo.20直下）へ表示する画像
   encyclopediaComplete: {
     image: "", // 例: "assets/images/encyclopedia_complete.png"
     alt: "図鑑コンプリート記念画像"
@@ -308,8 +308,12 @@ const PARAM_FLAVOR_TEXTS = {
   }
 };
 
-// 6. 診断結果マスタ定義 (全19タイプ)
+// 6. レアリティ定数 ＆ 診断結果マスタ定義 (全20タイプ)
 // -------------------------------------------------------------
+// 【RARITY 定数について】
+// 各タイプの rarity には RARITY.FR / RARITY.SSR / RARITY.SR / RARITY.R / RARITY.N を指定します。
+// 指定したレアリティに応じて style.css の --rarity-color-* 変数の色が自動適用されます。
+//
 // 【checkCondition の引数について】
 // checkCondition: (levels, raw, context) => boolean
 // - levels: 各パラメータの5段階レベル (1〜5)
@@ -329,19 +333,25 @@ const PARAM_FLAVOR_TEXTS = {
 //   // 全問「どちらとも言えない」限定にしたい場合:
 //   return context.isQuiz && context.allNeutral;
 // -------------------------------------------------------------
+const RARITY = Object.freeze({
+  FR: "FR",
+  SSR: "SSR",
+  SR: "SR",
+  R: "R",
+  N: "N"
+});
+
 const RESULT_TYPES = [
   {
     id: "indecisive_or",
     no: "01",
     name: "優柔不断",
     subtitle: "いつか痛い目見るぞ",
-    rarity: "FR",
-    badgeColor: "#64748b",
+    rarity: RARITY.FR,
     avatar: "👁️🪞",
-    imageUrl: "",
+    imageUrl: "assets/images/No1.png",
     quote: "「こう……選択肢があると……選べなくて……。」",
     description: "「診断」なのだから1つはまともに答えて欲しかった。もしくは興味本位で選択したのなら結構な好奇心をお持ちなことである。",
-    idealLevels: { faith: 3, curiosity: 3, happiness: 3, ethicsCollapse: 3, godAffection: 3 },
     hint: "狂信タイプ診断にて明確な回答を一つも出さない。",
     priority: 150, // 最優先判定
     checkCondition: (levels, raw, context) => {
@@ -354,13 +364,11 @@ const RESULT_TYPES = [
     no: "02",
     name: "自我の崩壊",
     subtitle: "強欲の末路",
-    rarity: "FR",
-    badgeColor: "#450a0a",
+    rarity: RARITY.FR,
     avatar: "👑🌑",
-    imageUrl: "",
+    imageUrl: "assets/images/No2.png",
     quote: "「隗｣隱ｭ縺輔ｌ繧九→諤昴▲縺ｦ縺溘ｏ」",
-    description: "全盛りはちょっと欲張りすぎだ。それに特徴が多すぎると読者はキャラクター性を掴みにくくなる。キャラクター作りの参考書とか買って読んだほうが良いだろう。",
-    idealLevels: { faith: 5, ethicsCollapse: 5, happiness: 5, curiosity: 5, godAffection: 5 },
+    description: "全盛りはちょっと欲張りすぎだ。それに特徴が多すぎると読者はキャラクター性を掴みにくくなる。禁書よりもキャラクター作りの参考書とか買って読んだほうが良いだろう。",
     hint: "全てのステータスを最大にした最強のオリ狂を作る。",
     priority: 150,
     checkCondition: (levels, raw, context) => {
@@ -370,15 +378,13 @@ const RESULT_TYPES = [
   {
     id: "fanatic_apostle",
     no: "03",
-    name: "深淵の筆頭使徒",
-    subtitle: "狂気を纏いし混沌の体現者",
-    rarity: "SSR",
-    badgeColor: "#dc2626",
+    name: "模範的ファナティック",
+    subtitle: "学パロするなら委員長",
+    rarity: RARITY.N,
     avatar: "👑🩸",
     imageUrl: "",
-    quote: "「ご覧ください我が主よ、この美しき奈落を……すべてを捧げ尽くしましょう！」",
-    description: "悪魔への信仰と倫理の崩壊が極限に達した混沌の体現者。人間としての情動や道徳はとうに消え失せ、主の意志を地上に具現化することのみを至高の使命としています。",
-    idealLevels: { faith: 5, ethicsCollapse: 5, godAffection: 1 },
+    quote: "「」",
+    description: "信仰もしているし好奇心もある。まあ狂信者として良いだろう。しかしクソ真面目で空回りがちである。仕えているのは怠惰の悪魔なのに。",
     hint: "悪魔への信仰と倫理崩壊を最大値まで高め、神への好感を極限まで捨てるべし。",
     priority: 100,
     checkCondition: (levels, raw, context) => {
@@ -388,15 +394,13 @@ const RESULT_TYPES = [
   {
     id: "blissful_sacrifice",
     no: "04",
-    name: "幸福なる生贄志願者",
-    subtitle: "破滅に微笑む純粋無垢な狂信",
-    rarity: "SSR",
-    badgeColor: "#f59e0b",
+    name: "コレクター",
+    subtitle: "",
+    rarity: RARITY.N,
     avatar: "🕯️✨",
     imageUrl: "",
     quote: "「私の命が主の糧となるのなら、これ以上の歓びがどこにあるでしょう？」",
-    description: "自らが悪魔の生贄となることをこの上ない幸福と捉える狂信者。極めて高い幸福度と深い信仰心を持ち、死や苦痛すら祝福として受け入れます。",
-    idealLevels: { faith: 5, happiness: 5, ethicsCollapse: 3 },
+    description: "好奇心を満たすことが価値。信仰はないがしろにしがち。",
     hint: "悪魔への信仰と幸福度を最高潮まで引き上げよ。",
     priority: 95,
     checkCondition: (levels, raw, context) => {
@@ -406,15 +410,13 @@ const RESULT_TYPES = [
   {
     id: "zealot_inquisitor",
     no: "05",
-    name: "奇跡渇望の狂信異端審問官",
+    name: "赤い、赤い後悔",
     subtitle: "神の慈悲を悪魔の刃で求める狂気",
-    rarity: "SSR",
-    badgeColor: "#b91c1c",
+    rarity: RARITY.N,
     avatar: "⚖️🔥",
     imageUrl: "",
     quote: "「神よ、御覧あれ！ この異端の血を以て、あなたの奇跡を証明してみせましょう！」",
     description: "神を異常なまでに敬愛しながらも、手段として悪魔の拷問術と倫理なき断罪を振るう倒錯の使徒。光を求めるあまり闇に染まりきった危険極まりない存在です。",
-    idealLevels: { godAffection: 5, ethicsCollapse: 5, faith: 3 },
     hint: "神への好感度と倫理崩壊度を両方とも最大値まで研ぎ澄ませ。",
     priority: 92,
     checkCondition: (levels, raw, context) => {
@@ -424,15 +426,13 @@ const RESULT_TYPES = [
   {
     id: "forbidden_scholar",
     no: "06",
-    name: "禁忌の怪異探求学者",
+    name: "ギャグ漫画時空のファナオくん",
     subtitle: "知の深淵に魅入られた研究狂",
-    rarity: "SR",
-    badgeColor: "#8b5cf6",
+    rarity: RARITY.N,
     avatar: "📜👁️",
     imageUrl: "",
     quote: "「悪魔だろうと神だろうと構わない……私は世界の真理を解き明かしたいだけだ。」",
     description: "信仰そのものよりも、未知なるオカルトや深淵の法則を解明することに憑りつかれた狂学者。倫理観を置き去りにし、自らをも実験台にして深淵を記録し続けます。",
-    idealLevels: { curiosity: 5, ethicsCollapse: 4, faith: 3 },
     hint: "圧倒的な好奇心を持ち、倫理を置き去りにして知を探求せよ。",
     priority: 90,
     checkCondition: (levels, raw, context) => {
@@ -442,15 +442,13 @@ const RESULT_TYPES = [
   {
     id: "double_agent",
     no: "07",
-    name: "背徳のダブルエージェント",
+    name: "敬虔な下僕",
     subtitle: "光と闇の狭間で揺れる境界人",
-    rarity: "SSR",
-    badgeColor: "#06b6d4",
+    rarity: RARITY.R,
     avatar: "⚖️🌓",
     imageUrl: "",
     quote: "「悪魔の力も神の奇跡も、要は使い手次第……どちらの顔も捨てられませんね。」",
     description: "悪魔に魂を売り渡しながらも、神への好意や奇跡への執着を捨てきれずにいる特異な狂信者。光と闇の両派閥から力を引き出し、自らの思惑のために綱渡りを続けます。",
-    idealLevels: { faith: 4, godAffection: 4 },
     hint: "悪魔への信仰と神への好感度を両方とも高く保つべし。",
     priority: 85,
     checkCondition: (levels, raw, context) => {
@@ -460,15 +458,13 @@ const RESULT_TYPES = [
   {
     id: "mad_carnival_jester",
     no: "08",
-    name: "狂乱の宴の道化師",
+    name: "三下狂信者",
     subtitle: "破滅の輪舞曲を奏でる怪奇の道化",
-    rarity: "SR",
-    badgeColor: "#d946ef",
+    rarity: RARITY.R,
     avatar: "🃏🎪",
     imageUrl: "",
     quote: "「踊れ踊れ、破滅のサーカスだ！ 死ぬ瞬間が一番笑えると思わないかい？」",
     description: "高い好奇心と幸福度、崩壊した倫理観を併せ持つトリックスター。悪魔の恐るべき黒ミサすら壮大なコメディとして笑い飛ばし、周囲を狂乱の渦へと巻き込みます。",
-    idealLevels: { curiosity: 5, happiness: 5, ethicsCollapse: 4 },
     hint: "好奇心と幸福度を最大まで高め、倫理を投げ捨てて笑い狂え。",
     priority: 83,
     checkCondition: (levels, raw, context) => {
@@ -478,15 +474,13 @@ const RESULT_TYPES = [
   {
     id: "hedonist_heretic",
     no: "09",
-    name: "快楽主義の背教者",
+    name: "エンジョイ系狂信",
     subtitle: "欲望のままに踊る享楽の使徒",
-    rarity: "SR",
-    badgeColor: "#ec4899",
+    rarity: RARITY.R,
     avatar: "🍷🎭",
     imageUrl: "",
     quote: "「敬虔な祈りなど退屈なだけ。悪魔様のおかげで今日も最高に楽しいよ！」",
     description: "教義には興味がなく、契約によって得られる快楽や刺激を貪り尽くす享楽派。倫理は完全に崩壊していますが、幸福度は常に高く、宴を続けます。",
-    idealLevels: { happiness: 5, ethicsCollapse: 5, faith: 2 },
     hint: "信仰心は控えめに、幸福度と倫理崩壊度を最大まで高めよ。",
     priority: 80,
     checkCondition: (levels, raw, context) => {
@@ -496,15 +490,13 @@ const RESULT_TYPES = [
   {
     id: "innocent_abyss_child",
     no: "10",
-    name: "無垢なる深淵の寵児",
+    name: "K(教祖)ルート",
     subtitle: "悪意なき無邪気さで悪魔と戯れる者",
-    rarity: "SR",
-    badgeColor: "#38bdf8",
+    rarity: RARITY.R,
     avatar: "🧸🩸",
     imageUrl: "",
     quote: "「悪魔さん、今日もあそぼ！ え？ 生贄？ よくわからないけど楽しいね！」",
     description: "倫理観は無垢なまま、極めて高い幸福度と好奇心で悪魔と友達感覚で接する特異な存在。その濁りなき純真さゆえに、悪魔からもペットのように可愛がられています。",
-    idealLevels: { happiness: 5, curiosity: 4, ethicsCollapse: 1 },
     hint: "幸福度と好奇心を高く保ちつつ、倫理崩壊度は極限まで低く保て。",
     priority: 78,
     checkCondition: (levels, raw, context) => {
@@ -514,15 +506,13 @@ const RESULT_TYPES = [
   {
     id: "saintly_cultist",
     no: "11",
-    name: "敬虔なる純白の狂信徒",
+    name: "ボクの狂信者だったんだ！",
     subtitle: "悪魔を『唯一神』と信じ込む聖者",
-    rarity: "SR",
-    badgeColor: "#10b981",
+    rarity: RARITY.R,
     avatar: "🕊️🖤",
     imageUrl: "",
     quote: "「皆様、悪魔様はこんなにもお優しいのです。さあ、共に救われましょう。」",
     description: "倫理観を健全に保ったまま悪魔を心から崇拝している異常な信徒。悪魔の教えこそが人々を救う絶対の愛だと無邪気に信じ込んでいます。",
-    idealLevels: { faith: 5, ethicsCollapse: 1, happiness: 4 },
     hint: "悪魔への信仰を極限まで高めつつ、倫理崩壊度を低く保つべし。",
     priority: 75,
     checkCondition: (levels, raw, context) => {
@@ -532,15 +522,13 @@ const RESULT_TYPES = [
   {
     id: "despairing_nihilist",
     no: "12",
-    name: "絶望の破滅願望者",
+    name: "エクソシスト",
     subtitle: "無に帰することを希求する亡霊",
-    rarity: "SR",
-    badgeColor: "#4b5563",
+    rarity: RARITY.SR,
     avatar: "🕳️🌧️",
     imageUrl: "",
     quote: "「世界も、私も、神も悪魔も……すべて等しく灰になればいい。」",
     description: "幸福度が極端に低く、すべてに絶望した末に悪魔の門を叩いた狂信者。自らと世界を消滅させる手段として深淵の力を求めます。",
-    idealLevels: { happiness: 1, ethicsCollapse: 4, faith: 3 },
     hint: "幸福度を極限まで下げ、荒んだ倫理観を持て。",
     priority: 70,
     checkCondition: (levels, raw, context) => {
@@ -550,15 +538,13 @@ const RESULT_TYPES = [
   {
     id: "nostalgic_penitent",
     no: "13",
-    name: "郷愁の悔悛者",
+    name: "愚かな傀儡",
     subtitle: "後悔に苛まれながら跪く哀しき信者",
-    rarity: "R",
-    badgeColor: "#3b82f6",
+    rarity: RARITY.SR,
     avatar: "💧⛓️",
     imageUrl: "",
     quote: "「神よ……なぜあの時、私を救ってくださらなかったのですか……。」",
     description: "悪魔と契約した過去を激しく悔やみ、今なおかつての神の光を恋い焦がれる信徒。心の底では常に奇跡の神の赦しを待ち望んでいます。",
-    idealLevels: { godAffection: 5, faith: 2, happiness: 2 },
     hint: "神への好感度を高く保ちつつ、信仰度や幸福度は抑えめにせよ。",
     priority: 65,
     checkCondition: (levels, raw, context) => {
@@ -568,15 +554,13 @@ const RESULT_TYPES = [
   {
     id: "unyielding_survivor",
     no: "14",
-    name: "不屈の反骨サバイバー",
+    name: "迷える子羊",
     subtitle: "悪魔すら利用して生き延びる強欲の徒",
-    rarity: "R",
-    badgeColor: "#ea580c",
+    rarity: RARITY.SR,
     avatar: "🐺🗡️",
     imageUrl: "",
     quote: "「信仰だの神の愛だの知るか。私は悪魔の力を使ってでも生き残るだけだ！」",
     description: "信仰心など微塵もなく、ただ自らの生存と利益のために悪魔の力を騙し取る野良狂信者。狡猾な倫理崩壊と強い生存本能を武器に地獄を渡り歩きます。",
-    idealLevels: { faith: 1, ethicsCollapse: 4, curiosity: 3 },
     hint: "悪魔への信仰を捨て去り、倫理を崩壊させて生存を希求せよ。",
     priority: 63,
     checkCondition: (levels, raw, context) => {
@@ -586,15 +570,13 @@ const RESULT_TYPES = [
   {
     id: "cold_executioner",
     no: "15",
-    name: "冷血なる断罪の執行人",
+    name: "アヴェンジャー",
     subtitle: "感情を削ぎ落とした深淵の刃",
-    rarity: "R",
-    badgeColor: "#991b1b",
+    rarity: RARITY.SR,
     avatar: "⚔️🩸",
     imageUrl: "",
     quote: "「主の仰せの通りに。対象を排除します。それ以外の感情は不要です。」",
     description: "好奇心や幸福感といった人間的感情を完全に削ぎ落とし、冷徹に主の命を実行する戦闘型狂信者。粛清を淡々とこなします。",
-    idealLevels: { ethicsCollapse: 4, faith: 4, curiosity: 1 },
     hint: "倫理を捨て去り、好奇心や迷いを持たずに忠誠を示せ。",
     priority: 60,
     checkCondition: (levels, raw, context) => {
@@ -604,15 +586,13 @@ const RESULT_TYPES = [
   {
     id: "contract_lawyer",
     no: "16",
-    name: "契約書偏執の法務狂信者",
+    name: "狂科学者",
     subtitle: "一字一句の隙を突く地獄の交渉人",
-    rarity: "R",
-    badgeColor: "#0284c7",
+    rarity: RARITY.SR,
     avatar: "🖋️📜",
     imageUrl: "",
     quote: "「第34条第2項の解釈によれば、私の魂の引き渡しは100年先まで猶予可能です。」",
     description: "悪魔との契約書の抜け穴を研究し尽くし、リスクを最小限に抑えながら恩恵を引き出そうとする超理知派狂信者。悪魔側も手を焼く法律オタクです。",
-    idealLevels: { curiosity: 4, faith: 2, ethicsCollapse: 2 },
     hint: "好奇心を高め、信仰度や神への好感度を中庸に保ちつつ冷静でいろ。",
     priority: 57,
     checkCondition: (levels, raw, context) => {
@@ -622,15 +602,13 @@ const RESULT_TYPES = [
   {
     id: "chaos_dabbler",
     no: "17",
-    name: "好奇のオカルトフリーク",
+    name: "埋まらない心",
     subtitle: "スリルを愛する軽薄な契約者",
-    rarity: "R",
-    badgeColor: "#14b8a6",
+    rarity: RARITY.SR,
     avatar: "🔮🃏",
     imageUrl: "",
     quote: "「へえ、これが悪魔召喚の陣？ 意外と簡単じゃん！ 面白くなってきた！」",
     description: "深い信仰や重い覚悟はなく、単なる刺激やオカルトブームの延長で悪魔と契約してしまった軽薄な信徒。危険な禁呪にも悪気なく手を出します。",
-    idealLevels: { curiosity: 4, faith: 2, ethicsCollapse: 2 },
     hint: "好奇心を高めつつ、悪魔信仰や倫理崩壊は控えめに。",
     priority: 55,
     checkCondition: (levels, raw, context) => {
@@ -640,15 +618,13 @@ const RESULT_TYPES = [
   {
     id: "devoted_acolyte",
     no: "18",
-    name: "健気な見習い侍僧",
+    name: "YOUはどうして狂信に？",
     subtitle: "主の教えを懸命に学ぶ生真面目信徒",
-    rarity: "R",
-    badgeColor: "#6366f1",
+    rarity: RARITY.SSR,
     avatar: "📖🕯️",
     imageUrl: "",
     quote: "「今日も儀式の準備を整えました！ 主のお役に立てるよう精進します！」",
     description: "悪魔教団に入信したばかりの素直な見習い。教団の異常性にまだ染まりきっておらず、生真面目に掃除や儀式の準備を行っています。",
-    idealLevels: { faith: 4, ethicsCollapse: 2, godAffection: 3 },
     hint: "ある程度の信仰心を持ちながらも、極端な倫理崩壊には至らない状態。",
     priority: 50,
     checkCondition: (levels, raw, context) => {
@@ -656,17 +632,31 @@ const RESULT_TYPES = [
     }
   },
   {
-    id: "hedonist_drifter",
+    id: "hollow_shell",
     no: "19",
-    name: "のんきな迷い込み一般人",
+    name: "虚無",
+    subtitle: "すべての情動を手放した空洞の信徒",
+    rarity: RARITY.SSR,
+    avatar: "🌫️🫥",
+    imageUrl: "",
+    quote: "「……信仰も、好奇心も、喜びも。もう何も残っていないよ。」",
+    description: "すべてのパラメータが低く沈み込み、悪魔への熱狂も神への未練も失った空虚な信徒。ただ静かに教団の片隅で息をしているだけの抜け殻のような存在です。",
+    hint: "すべてのパラメータを低く抑え、虚無に沈むべし。",
+    priority: 45,
+    checkCondition: (levels, raw, context) => {
+      return levels.faith <= 2 && levels.curiosity <= 2 && levels.happiness <= 2 && levels.ethicsCollapse <= 2 && levels.godAffection <= 2;
+    }
+  },
+  {
+    id: "hedonist_drifter",
+    no: "20",
+    name: "エンジョイ系狂人",
     subtitle: "美味しい供物に惹かれて居座る居候",
-    rarity: "N",
-    badgeColor: "#64748b",
+    rarity: RARITY.SSR,
     avatar: "🍰🍞",
     imageUrl: "",
     quote: "「ここの集会、お菓子が美味しくて居心地いいんですよね……悪魔？ よく分かりません。」",
     description: "教団の炊き出しやお茶会に惹かれてなんとなく紛れ込み、居着いてしまった一般人。信仰心も倫理崩壊もほとんどなく、黒ミサの最中もパンをかじっています。あらゆる特化条件を満たさなかった場合の帰着点です。",
-    idealLevels: { happiness: 3, faith: 3, ethicsCollapse: 3 },
     hint: "極端な偏りを持たずに過ごすべし（フォールバック）。",
     priority: 1, // 最低優先度 (フォールバック)
     checkCondition: (levels, raw, context) => {

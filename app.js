@@ -869,6 +869,14 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ==========================================
+  // レア度クラス名ヘルパー (FR / SSR / SR / R / N)
+  // ==========================================
+  function getRarityClass(rarity) {
+    const key = String(rarity || "N").trim().toLowerCase();
+    return `rarity-${key}`;
+  }
+
+  // ==========================================
   // 結果画面のレンダリング (スマホ1枚スクショ最適化)
   // ==========================================
   function renderResultScreen(resultData) {
@@ -881,7 +889,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     elements.resultRarity.textContent = `RARITY: ${type.rarity} [No.${type.no}]`;
-    elements.resultRarity.style.borderColor = type.badgeColor || "#a855f7";
+    elements.resultRarity.className = `rarity-badge ${getRarityClass(type.rarity)}`;
+    elements.resultRarity.style.borderColor = "";
 
     elements.resultAvatar.innerHTML = getAvatarHtml(type, "result-avatar-size");
     elements.resultName.textContent = type.name;
@@ -993,11 +1002,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (isUnlocked) {
         card.innerHTML = `
-          <div class="card-badge" style="background-color:${type.badgeColor}">${type.rarity}</div>
-          <div class="card-avatar">${getAvatarHtml(type, "card-avatar-size")}</div>
-          <div class="card-no">No.${type.no}</div>
-          <div class="card-title">${type.name}</div>
-          <div class="card-subtitle">${type.subtitle}</div>
+          <div class="card-badge ${getRarityClass(type.rarity)}">${type.rarity}</div>
+          <div class="card-main-row">
+            <div class="card-avatar">${getAvatarHtml(type, "card-avatar-size")}</div>
+            <div class="card-info">
+              <div class="card-no">No.${type.no}</div>
+              <div class="card-title">${type.name}</div>
+              <div class="card-subtitle">${type.subtitle}</div>
+            </div>
+          </div>
           <div class="card-footer">
             <span class="card-unlocked-status">解放済み</span>
             <span class="card-btn-view">詳細を見る ❯</span>
@@ -1009,9 +1022,13 @@ document.addEventListener("DOMContentLoaded", () => {
       } else {
         card.innerHTML = `
           <div class="card-badge locked-badge">???</div>
-          <div class="card-avatar locked-avatar"><span class="avatar-text">❓</span></div>
-          <div class="card-no">No.${type.no}</div>
-          <div class="card-title locked-title">？？？？？？</div>
+          <div class="card-main-row">
+            <div class="card-avatar locked-avatar"><span class="avatar-text">❓</span></div>
+            <div class="card-info">
+              <div class="card-no">No.${type.no}</div>
+              <div class="card-title locked-title">？？？？？？</div>
+            </div>
+          </div>
           <div class="card-hint">ヒント: ${type.hint || "特定のパラメータ条件で解放"}</div>
           <div class="card-footer">
             <span class="card-locked-text">未発見</span>
@@ -1022,7 +1039,7 @@ document.addEventListener("DOMContentLoaded", () => {
       elements.encyclopediaGrid.appendChild(card);
     });
 
-    // ★図鑑をすべて埋めたら、図鑑画面の右下（No.19の右側右寄せ／スマホ版はNo.19の直下）に画像を表示
+    // ★図鑑をすべて埋めたら、図鑑画面の右下（No.20の右側右寄せ／スマホ版はNo.20の直下）に画像を表示
     const isAllUnlocked = RESULT_TYPES.length > 0 && RESULT_TYPES.every(type => !!unlockedMap[type.id]);
     if (isAllUnlocked && state.filterEncyclopedia !== "locked") {
       const completeCfg = (typeof UI_ASSETS !== "undefined" && UI_ASSETS.encyclopediaComplete)
@@ -1067,7 +1084,7 @@ document.addEventListener("DOMContentLoaded", () => {
     elements.modalDetailBody.innerHTML = `
       <div class="modal-header-area">
         <div class="modal-avatar">${getAvatarHtml(type, "modal-avatar-size")}</div>
-        <div class="modal-rarity" style="color:${type.badgeColor}">【${type.rarity}】 No.${type.no}</div>
+        <div class="modal-rarity ${getRarityClass(type.rarity)}">【${type.rarity}】 No.${type.no}</div>
         <h2 class="modal-title">${type.name}</h2>
         <p class="modal-subtitle">${type.subtitle}</p>
       </div>
@@ -1077,12 +1094,12 @@ document.addEventListener("DOMContentLoaded", () => {
       </div>
 
       <div class="modal-section">
-        <h3>狂信者プロファイル</h3>
+        <h3>特性</h3>
         <p class="modal-description">${type.description}</p>
       </div>
 
       <div class="modal-section">
-        <h3>目安となる傾向</h3>
+        <h3>出現条件</h3>
         <p class="modal-hint-text">${type.hint || ""}</p>
       </div>
 
@@ -1126,10 +1143,10 @@ document.addEventListener("DOMContentLoaded", () => {
       mainSentence = `狂信タイプ診断結果は【${type.name} (${type.rarity})】でした！`;
     } else {
       // free_tuning
-      mainSentence = `オリ狂を作ったよ！【${type.name} (${type.rarity})】を召喚しました！`;
+      mainSentence = `オリ狂を作ったよ！【${type.name} (${type.rarity})】を召喚した！`;
     }
 
-    const text = `【悪魔狂信者タイプ診断】\n${mainSentence}\n\n${type.quote}\n\n#狂者タイプ診断 `;
+    const text = `【悪魔狂信者タイプ診断】\n${mainSentence}\n\n${type.quote}\n\n#狂信タイプ診断 `;
     const url = window.location.href;
     const twitterUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
     window.open(twitterUrl, "_blank");
