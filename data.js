@@ -434,7 +434,7 @@ const RESULT_TYPES = [
     quote: "「悪魔だろうと神だろうと構わない……私は世界の真理を解き明かしたいだけだ。」",
     description: "信仰そのものよりも、未知なるオカルトや深淵の法則を解明することに憑りつかれた狂学者。倫理観を置き去りにし、自らをも実験台にして深淵を記録し続けます。",
     hint: "幸福度が高い。",
-    priority: 90,
+    priority: 1,
     checkCondition: (levels, raw, context) => {
       return levels.happiness >= 3;
     }
@@ -444,7 +444,7 @@ const RESULT_TYPES = [
     no: "07",
     name: "迷える子羊",
     subtitle: "悪魔すら利用して生き延びる強欲の徒",
-    rarity: RARITY.R,
+    rarity: RARITY.N,
     avatar: "🐺🗡️",
     imageUrl: "",
     quote: "「信仰だの神の愛だの知るか。私は悪魔の力を使ってでも生き残るだけだ！」",
@@ -452,7 +452,7 @@ const RESULT_TYPES = [
     hint: "極端な数値の項目が一つもない。",
     priority: 31,
     checkCondition: (levels, raw, context) => {
-      return levels.faith >= 2 && levels.faith <= 4 && levels.curiosity >= 2 && levels.curiosity <= 4 && levels.ethicsCollaps >= 2 && levels.ethicsCollaps <= 4 && levels.happiness >= 2 && levels.happiness <= 4 && levels.godAffection >= 2 && levels.godAffection <= 4;
+      return levels.faith >= 2 && levels.faith <= 4 && levels.curiosity >= 2 && levels.curiosity <= 4 && levels.ethicsCollapse >= 2 && levels.ethicsCollapse <= 4 && levels.happiness >= 2 && levels.happiness <= 4 && levels.godAffection >= 2 && levels.godAffection <= 4;
     }
   },
   {
@@ -500,7 +500,7 @@ const RESULT_TYPES = [
     hint: "倫理観の崩壊度が高く、信仰度が極めて高い。幸福度は低い。",
     priority: 25,
     checkCondition: (levels, raw, context) => {
-      return levels.faith >= 4 && levels.curiosity >= 2 && levels.curiosity <= 4 && levels.ethicsCollapse >= 3 && levels.happiness <= 3;
+      return levels.faith >= 4 && levels.curiosity >= 2 && levels.curiosity <= 3 && levels.ethicsCollapse >= 3 && levels.happiness <= 3;
     }
   },
   {
@@ -516,7 +516,7 @@ const RESULT_TYPES = [
     hint: "信仰度と好奇心が低い。幸福度は極めて低い。",
     priority: 20,
     checkCondition: (levels, raw, context) => {
-      return levels.faith <= 3 && levels.curiosity <= 3 & levels.happiness <= 2;
+      return levels.faith <= 3 && levels.curiosity <= 3 && levels.happiness <= 2;
     }
   },
   {
@@ -524,7 +524,7 @@ const RESULT_TYPES = [
     no: "12",
     name: "エクソシスト",
     subtitle: "無に帰することを希求する亡霊",
-    rarity: RARITY.SR,
+    rarity: RARITY.R,
     avatar: "🕳️🌧️",
     imageUrl: "",
     quote: "「世界も、私も、神も悪魔も……すべて等しく灰になればいい。」",
@@ -556,7 +556,7 @@ const RESULT_TYPES = [
     no: "14",
     name: "ボクの狂信者だったんだ！",
     subtitle: "悪魔を『唯一神』と信じ込む聖者",
-    rarity: RARITY.R,
+    rarity: RARITY.SR,
     avatar: "🕊️🖤",
     imageUrl: "",
     quote: "「皆様、悪魔様はこんなにもお優しいのです。さあ、共に救われましょう。」",
@@ -564,7 +564,7 @@ const RESULT_TYPES = [
     hint: "好奇心が高く、エメラルド色の神への好感度が極めて高い。信仰度は低い。",
     priority: 20,
     checkCondition: (levels, raw, context) => {
-      return levels.faith >= 3 && levels.curiosity >= 3 && levels.godAffection >= 4;
+      return levels.faith <= 3 && levels.curiosity >= 3 && levels.godAffection >= 4;
     }
   },
   {
@@ -580,7 +580,7 @@ const RESULT_TYPES = [
     hint: "倫理観の崩壊度が高く、幸福度とエメラルド色の神への好感度が極めて低い。",
     priority: 20,
     checkCondition: (levels, raw, context) => {
-      return levels.ethicsCollapse >= 4 && levels.faith >= 3 && levels.curiosity <= 2;
+      return levels.ethicsCollapse >= 4 && levels.happiness <= 2 && levels.godAffection <= 2;
     }
   },
   {
@@ -628,7 +628,7 @@ const RESULT_TYPES = [
     hint: "好奇心が低く、信仰度と倫理観の崩壊度が極めて低い。幸福度とエメラルド色の神への好感度がやや高い。",
     priority: 30,
     checkCondition: (levels, raw, context) => {
-      return levels.faith <= 2 && levels.curiosity <= 3 && levels.ethicsCollaps <= 2 && levels.happiness >= 2 && levels.godAffection >= 2;
+      return levels.faith <= 2 && levels.curiosity <= 3 && levels.ethicsCollapse <= 2 && levels.happiness >= 2 && levels.godAffection >= 2;
     }
   },
   {
@@ -658,9 +658,9 @@ const RESULT_TYPES = [
     quote: "「ここの集会、お菓子が美味しくて居心地いいんですよね……悪魔？ よく分かりません。」",
     description: "教団の炊き出しやお茶会に惹かれてなんとなく紛れ込み、居着いてしまった一般人。信仰心も倫理崩壊もほとんどなく、黒ミサの最中もパンをかじっています。あらゆる特化条件を満たさなかった場合の帰着点です。",
     hint: "エメラルド色の神への好感度が高く、信仰度、好奇心、倫理観の崩壊度、幸福度が極めて高い。",
-    priority: 50,
+    priority: 60,
     checkCondition: (levels, raw, context) => {
-      return levels.faith >= 4 && levels.curiosity >= 4 && levels.ethicsCollaps >= 4 && levels.happiness >= 4 && levels.godAffection >= 3;
+      return levels.faith >= 4 && levels.curiosity >= 4 && levels.ethicsCollapse >= 4 && levels.happiness >= 4 && levels.godAffection >= 3;
     }
   }
 ];

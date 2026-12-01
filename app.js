@@ -785,11 +785,15 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ==========================================
-  // 結果判定ロジック (マスタのpriority順に判定)
+  // 結果判定ロジック (priority の大きい順 → 同値なら no の小さい順に判定)
   // levels, raw, context (mode, isQuiz, isTuning, allNeutral) を渡して判定
   // ==========================================
   function determineResultType(levels, raw, context) {
-    const sortedTypes = [...RESULT_TYPES].sort((a, b) => b.priority - a.priority);
+    const sortedTypes = [...RESULT_TYPES].sort((a, b) => {
+      const priorityDiff = Number(b.priority || 0) - Number(a.priority || 0);
+      if (priorityDiff !== 0) return priorityDiff;
+      return Number(a.no || 0) - Number(b.no || 0);
+    });
 
     for (const type of sortedTypes) {
       try {
@@ -801,7 +805,8 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
-    return RESULT_TYPES[RESULT_TYPES.length - 1];
+    // どの条件にも一致しなかった場合は判定順の最後（最も優先度が低いタイプ）を返す
+    return sortedTypes[sortedTypes.length - 1];
   }
 
   // ==========================================
