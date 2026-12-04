@@ -49,11 +49,16 @@
   --color-dark-btn: #2a273a;
 
   /* レア度別カラー (FR / SSR / SR / R / N) */
-  --rarity-color-fr: #ef4444;       /* FR: 赤色（明るめ） */
-  --rarity-color-ssr: #eab308;      /* SSR: 金色 */
-  --rarity-color-sr: #cbd5e1;       /* SR: 銀色 */
-  --rarity-color-r: #a855f7;        /* R: 紫 */
-  --rarity-color-n: #38bdf8;        /* N: 水色 */
+  --rarity-color-fr: #ef4444;
+  /* FR: 赤色（明るめ） */
+  --rarity-color-ssr: #eab308;
+  /* SSR: 金色 */
+  --rarity-color-sr: #cbd5e1;
+  /* SR: 銀色 */
+  --rarity-color-r: #a855f7;
+  /* R: 紫 */
+  --rarity-color-n: #38bdf8;
+  /* N: 水色 */
 
   /* レア度バッジ文字色（明るい背景色でも読みやすく調整可能） */
   --rarity-badge-text-fr: #ffffff;
@@ -416,8 +421,7 @@ body {
    2. ヘッダー & ナビゲーションバー
    ========================================================================== */
 .app-header {
-  margin-bottom: 20px;
-  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 0;
 }
 
 .header-inner {
@@ -425,7 +429,7 @@ body {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  margin-bottom: 14px;
+  margin-bottom: 6px;
 }
 
 .header-brand {
@@ -511,11 +515,17 @@ body {
   box-shadow: var(--glow-red-active);
 }
 
-/* ナビゲーションタブ */
+/* ナビゲーションタブ (スクロール時に画面上部へ固定) */
 .app-nav {
+  position: sticky;
+  top: 0;
+  z-index: 200;
   display: flex;
   overflow-x: auto;
-  padding-bottom: 4px;
+  padding: 8px 0 8px;
+  margin-bottom: 20px;
+  background-color: var(--bg-page-secondary);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .nav-tab {
