@@ -379,13 +379,13 @@ const RESULT_TYPES = [
     id: "fanatic_apostle",
     no: "03",
     name: "真っ赤な無垢",
-    subtitle: "a",
+    subtitle: "無知の罪",
     rarity: RARITY.N,
     avatar: "👑🩸",
     imageUrl: "assets/images/No3.png",
-    quote: "「」",
-    description: "信仰もしているし好奇心もある。まあ狂信者として良いだろう。しかしクソ真面目で空回りがちである。仕えているのは怠惰の悪魔なのに。",
-    hint: "信仰度が高く好奇心がやや高い。倫理観の崩壊度は極めて低い。",
+    quote: "「主様！言われた通り召喚部屋のお掃除が終わりました！ 次は何をしますか！主様！」",
+    description: "邪心というより本心から主を尊敬している。騙されやすく、主の命令なら大抵のことは実行するだろう。他人を傷つけることに対しては強い抵抗感を示すが、適当に説得すればやり遂げてくれる。この子の曇らせが見たいわ！",
+    hint: "信仰度が高く好奇心はやや高い程度。倫理観の崩壊度は極めて低い。",
     priority: 21,
     checkCondition: (levels, raw, context) => {
       return levels.faith >= 3 && levels.curiosity >= 2 && levels.ethicsCollapse <= 2;
@@ -394,13 +394,13 @@ const RESULT_TYPES = [
   {
     id: "blissful_sacrifice",
     no: "04",
-    name: "コレクター",
-    subtitle: "",
+    name: "蒐集家",
+    subtitle: "コレクター",
     rarity: RARITY.N,
     avatar: "🕯️✨",
     imageUrl: "",
-    quote: "「私の命が主の糧となるのなら、これ以上の歓びがどこにあるでしょう？」",
-    description: "好奇心を満たすことが価値。信仰はないがしろにしがち。",
+    quote: "「えっ！今のセリフ初めて聞いた！メモしておきたいからもう一回言ってください！」",
+    description: "フラグからセリフまで全て網羅したいタイプ。探求しすぎて狂信者になってしまったようだ。この袋小路には知らないセリフやシーンに溢れており満足しているようだ。蒐集が終わったときどうなるんだろうね。",
     hint: "好奇心が極めて高い。信仰度と倫理観の崩壊度は低い。",
     priority: 21,
     checkCondition: (levels, raw, context) => {
@@ -411,12 +411,12 @@ const RESULT_TYPES = [
     id: "zealot_inquisitor",
     no: "05",
     name: "敬虔な下僕",
-    subtitle: "神の慈悲を悪魔の刃で求める狂気",
+    subtitle: "都合のいい駒",
     rarity: RARITY.N,
     avatar: "⚖️🔥",
     imageUrl: "",
-    quote: "「神よ、御覧あれ！ この異端の血を以て、あなたの奇跡を証明してみせましょう！」",
-    description: "神を異常なまでに敬愛しながらも、手段として悪魔の拷問術と倫理なき断罪を振るう倒錯の使徒。光を求めるあまり闇に染まりきった危険極まりない存在です。",
+    quote: "「」",
+    description: "",
     hint: "信仰度と幸福度が高い。好奇心とエメラルド色の神への好感度は低い。",
     priority: 26,
     checkCondition: (levels, raw, context) => {
@@ -426,13 +426,13 @@ const RESULT_TYPES = [
   {
     id: "forbidden_scholar",
     no: "06",
-    name: "ギャグ漫画時空のファナオくん",
-    subtitle: "知の深淵に魅入られた研究狂",
+    name: "ギャグ漫画時空の赤ローブ",
+    subtitle: "佐茂奈荘の住人",
     rarity: RARITY.N,
     avatar: "📜👁️",
     imageUrl: "",
-    quote: "「悪魔だろうと神だろうと構わない……私は世界の真理を解き明かしたいだけだ。」",
-    description: "信仰そのものよりも、未知なるオカルトや深淵の法則を解明することに憑りつかれた狂学者。倫理観を置き去りにし、自らをも実験台にして深淵を記録し続けます。",
+    quote: "「もう禁忌魔法なんてコリゴリだよォ～！」",
+    description: "佐茂奈(さもな)荘に住んでおり、他の入居者は召喚士とエクソシスト。3人で素朴な日常を営みながら、ときおり(2時間に1度)起こるトラブルでドタバタを繰り広げるギャグコメディ。オチは必ずTAP!で終わらせるのがお約束だが、次巻では何事もなかったかのように復活している。幸福度の高い狂信者が少ないせいでフォールバックになってしまったようだ。",
     hint: "幸福度が高い。",
     priority: 1,
     checkCondition: (levels, raw, context) => {
@@ -442,14 +442,14 @@ const RESULT_TYPES = [
   {
     id: "unyielding_survivor",
     no: "07",
-    name: "迷える子羊",
-    subtitle: "悪魔すら利用して生き延びる強欲の徒",
+    name: "迷える子山羊",
+    subtitle: "",
     rarity: RARITY.N,
     avatar: "🐺🗡️",
     imageUrl: "",
-    quote: "「信仰だの神の愛だの知るか。私は悪魔の力を使ってでも生き残るだけだ！」",
+    quote: "「」",
     description: "信仰心など微塵もなく、ただ自らの生存と利益のために悪魔の力を騙し取る野良狂信者。狡猾な倫理崩壊と強い生存本能を武器に地獄を渡り歩きます。",
-    hint: "極端な数値の項目が一つもない。",
+    hint: "いずれの項目も中程度。",
     priority: 31,
     checkCondition: (levels, raw, context) => {
       return levels.faith >= 2 && levels.faith <= 4 && levels.curiosity >= 2 && levels.curiosity <= 4 && levels.ethicsCollapse >= 2 && levels.ethicsCollapse <= 4 && levels.happiness >= 2 && levels.happiness <= 4 && levels.godAffection >= 2 && levels.godAffection <= 4;
@@ -458,13 +458,13 @@ const RESULT_TYPES = [
   {
     id: "mad_carnival_jester",
     no: "08",
-    name: "三下狂信者",
-    subtitle: "破滅の輪舞曲を奏でる怪奇の道化",
+    name: "魔力タンク",
+    subtitle: "一家に一台",
     rarity: RARITY.R,
     avatar: "🃏🎪",
     imageUrl: "",
-    quote: "「踊れ踊れ、破滅のサーカスだ！ 死ぬ瞬間が一番笑えると思わないかい？」",
-    description: "高い好奇心と幸福度、崩壊した倫理観を併せ持つトリックスター。悪魔の恐るべき黒ミサすら壮大なコメディとして笑い飛ばし、周囲を狂乱の渦へと巻き込みます。",
+    quote: "「・・・」",
+    description: "国語0点の無能なので、主様の手によって効率よく魔力を提供できる道具に作り替えられてしまった。怠惰の根を動かすとビクついて少々気持ち悪いが、魔力を安定して吸収できるのはやはり魅力的である。幸せそうな顔をしているしこれがWIN-WINというやつだろう。",
     hint: "信仰度と幸福度が高い。好奇心は極めて低い。",
     priority: 22,
     checkCondition: (levels, raw, context) => {
@@ -481,7 +481,7 @@ const RESULT_TYPES = [
     imageUrl: "",
     quote: "「敬虔な祈りなど退屈なだけ。悪魔様のおかげで今日も最高に楽しいよ！」",
     description: "教義には興味がなく、契約によって得られる快楽や刺激を貪り尽くす享楽派。倫理は完全に崩壊していますが、幸福度は常に高く、宴を続けます。",
-    hint: "倫理観の崩壊度が低く、信仰度が極めて低い。幸福度は高い。",
+    hint: "倫理観の崩壊度が低く、信仰度はさらに極めて低い。幸福度は高い。",
     priority: 27,
     checkCondition: (levels, raw, context) => {
       return levels.faith <= 2 && levels.ethicsCollapse <= 3 && levels.happiness >= 3 && levels.godAffection >= 2 && levels.godAffection <= 4;
@@ -497,7 +497,7 @@ const RESULT_TYPES = [
     imageUrl: "",
     quote: "「悪魔さん、今日もあそぼ！ え？ 生贄？ よくわからないけど楽しいね！」",
     description: "倫理観は無垢なまま、極めて高い幸福度と好奇心で悪魔と友達感覚で接する特異な存在。その濁りなき純真さゆえに、悪魔からもペットのように可愛がられています。",
-    hint: "倫理観の崩壊度が高く、信仰度が極めて高い。幸福度は低い。",
+    hint: "倫理観の崩壊度が高く、信仰度はさらに極めて高い。幸福度は低い。",
     priority: 25,
     checkCondition: (levels, raw, context) => {
       return levels.faith >= 4 && levels.curiosity >= 2 && levels.curiosity <= 3 && levels.ethicsCollapse >= 3 && levels.happiness <= 3;
@@ -513,7 +513,7 @@ const RESULT_TYPES = [
     imageUrl: "",
     quote: "「悪魔の力も神の奇跡も、要は使い手次第……どちらの顔も捨てられませんね。」",
     description: "悪魔に魂を売り渡しながらも、神への好意や奇跡への執着を捨てきれずにいる特異な狂信者。光と闇の両派閥から力を引き出し、自らの思惑のために綱渡りを続けます。",
-    hint: "信仰度と好奇心が低い。幸福度は極めて低い。",
+    hint: "信仰度と好奇心が低く、幸福度はさらに極めて低い。",
     priority: 20,
     checkCondition: (levels, raw, context) => {
       return levels.faith <= 3 && levels.curiosity <= 3 && levels.happiness <= 2;
@@ -529,7 +529,7 @@ const RESULT_TYPES = [
     imageUrl: "",
     quote: "「世界も、私も、神も悪魔も……すべて等しく灰になればいい。」",
     description: "幸福度が極端に低く、すべてに絶望した末に悪魔の門を叩いた狂信者。自らと世界を消滅させる手段として深淵の力を求めます。",
-    hint: "信仰度と好奇心が極めて低い。倫理観の崩壊度が高い。",
+    hint: "信仰度と好奇心が極めて低い。倫理観の崩壊度は高い。",
     priority: 25,
     checkCondition: (levels, raw, context) => {
       return levels.faith <= 2 && levels.curiosity <= 2 && levels.ethicsCollapse >= 3 && levels.godAffection >= 2 && levels.godAffection <= 4;
@@ -545,7 +545,7 @@ const RESULT_TYPES = [
     imageUrl: "",
     quote: "「神よ……なぜあの時、私を救ってくださらなかったのですか……。」",
     description: "悪魔と契約した過去を激しく悔やみ、今なおかつての神の光を恋い焦がれる信徒。心の底では常に奇跡の神の赦しを待ち望んでいます。",
-    hint: "好奇心と幸福度が極めて低く、信仰度が高い。",
+    hint: "好奇心と幸福度が極めて低く、信仰度は高い。",
     priority: 20,
     checkCondition: (levels, raw, context) => {
       return levels.faith >= 3 && levels.curiosity <= 2 && levels.happiness <= 2;
@@ -555,13 +555,13 @@ const RESULT_TYPES = [
     id: "saintly_cultist",
     no: "14",
     name: "ボクの狂信者だったんだ！",
-    subtitle: "悪魔を『唯一神』と信じ込む聖者",
+    subtitle: "エメラルド色の神の狂信者",
     rarity: RARITY.SR,
     avatar: "🕊️🖤",
     imageUrl: "",
-    quote: "「皆様、悪魔様はこんなにもお優しいのです。さあ、共に救われましょう。」",
-    description: "倫理観を健全に保ったまま悪魔を心から崇拝している異常な信徒。悪魔の教えこそが人々を救う絶対の愛だと無邪気に信じ込んでいます。",
-    hint: "好奇心が高く、エメラルド色の神への好感度が極めて高い。信仰度は低い。",
+    quote: "「ようやく話してくれたね」",
+    description: "",
+    hint: "好奇心が高く、エメラルド色の神への好感度はさらに極めて高い。信仰度は低い。",
     priority: 20,
     checkCondition: (levels, raw, context) => {
       return levels.faith <= 3 && levels.curiosity >= 3 && levels.godAffection >= 4;
@@ -570,14 +570,14 @@ const RESULT_TYPES = [
   {
     id: "cold_executioner",
     no: "15",
-    name: "アヴェンジャー",
-    subtitle: "感情を削ぎ落とした深淵の刃",
+    name: "復讐者",
+    subtitle: "アヴェンジャー",
     rarity: RARITY.SR,
     avatar: "⚔️🩸",
-    imageUrl: "",
-    quote: "「主の仰せの通りに。対象を排除します。それ以外の感情は不要です。」",
-    description: "好奇心や幸福感といった人間的感情を完全に削ぎ落とし、冷徹に主の命を実行する戦闘型狂信者。粛清を淡々とこなします。",
-    hint: "倫理観の崩壊度が高く、幸福度とエメラルド色の神への好感度が極めて低い。",
+    imageUrl: "assets/images/No15.png",
+    quote: "「憎い憎い憎い。すべてが憎い。放っておいてくれればこんな目には遭わなかったのに！」",
+    description: "幾度ものループに巻き込まれ、幾つもの不幸な結末を経験することになったのは全てあのエメラルド色の神のせいだとみなし、憎悪している。でびるんのことは同じ不幸に巻き込まれた被害者だと認識しており、信仰心というより同情心から付き従っている。",
+    hint: "倫理観の崩壊度が高く、幸福度とエメラルド色の神への好感度は極めて低い。",
     priority: 20,
     checkCondition: (levels, raw, context) => {
       return levels.ethicsCollapse >= 4 && levels.happiness <= 2 && levels.godAffection <= 2;
@@ -591,9 +591,9 @@ const RESULT_TYPES = [
     rarity: RARITY.SR,
     avatar: "🖋️📜",
     imageUrl: "assets/images/No16.png",
-    quote: "「第34条第2項の解釈によれば、私の魂の引き渡しは100年先まで猶予可能です。」",
-    description: "悪魔との契約書の抜け穴を研究し尽くし、リスクを最小限に抑えながら恩恵を引き出そうとする超理知派狂信者。悪魔側も手を焼く法律オタクです。",
-    hint: "好奇心と倫理観の崩壊度が極めて高く、信仰度が極めて低い。幸福度とエメラルド色の神への好感度は低い。",
+    quote: "「」",
+    description: "",
+    hint: "好奇心と倫理観の崩壊度が極めて高く、信仰度はさらに極めて低い。幸福度とエメラルド色の神への好感度は低い。",
     priority: 35,
     checkCondition: (levels, raw, context) => {
       return levels.faith <= 2 && levels.curiosity >= 4 && levels.ethicsCollapse >= 4 && levels.happiness <= 3 && levels.godAffection <= 3;
@@ -603,13 +603,13 @@ const RESULT_TYPES = [
     id: "chaos_dabbler",
     no: "17",
     name: "埋まらない心",
-    subtitle: "スリルを愛する軽薄な契約者",
+    subtitle: "",
     rarity: RARITY.SR,
     avatar: "🔮🃏",
     imageUrl: "",
-    quote: "「へえ、これが悪魔召喚の陣？ 意外と簡単じゃん！ 面白くなってきた！」",
-    description: "深い信仰や重い覚悟はなく、単なる刺激やオカルトブームの延長で悪魔と契約してしまった軽薄な信徒。危険な禁呪にも悪気なく手を出します。",
-    hint: "信仰度と好奇心とエメラルド色の神への好感度が高く、幸福度が極めて低い。",
+    quote: "「ああ、神様悪魔様。私はどこまで往けば満たされるのでしょう？」",
+    description: "本当は初めは幸せであったのかもしれない。でもあとほんの少し幸せになりたかった。どれだけ探求してもあとひとかけらの幸せが見つからない。神の奇跡だけでは飽き足らない。禁忌に手を染めても望みは叶わない。悪魔に心酔しても満たされない。いつの間にか後戻りができなくなっていた。",
+    hint: "信仰度と好奇心とエメラルド色の神への好感度が高く、幸福度は極めて低い。",
     priority: 21,
     checkCondition: (levels, raw, context) => {
       return levels.faith >= 3 && levels.curiosity >= 3 && levels.happiness <= 2 && levels.godAffection >= 3;
@@ -619,13 +619,13 @@ const RESULT_TYPES = [
     id: "devoted_acolyte",
     no: "18",
     name: "YOUはどうして狂信に？",
-    subtitle: "主の教えを懸命に学ぶ生真面目信徒",
+    subtitle: "好きな色：赤",
     rarity: RARITY.SSR,
     avatar: "📖🕯️",
     imageUrl: "",
-    quote: "「今日も儀式の準備を整えました！ 主のお役に立てるよう精進します！」",
-    description: "悪魔教団に入信したばかりの素直な見習い。教団の異常性にまだ染まりきっておらず、生真面目に掃除や儀式の準備を行っています。",
-    hint: "好奇心が低く、信仰度と倫理観の崩壊度が極めて低い。幸福度とエメラルド色の神への好感度がやや高い。",
+    quote: "「このローブオシャレでしょ？お気に入りなんだ～」",
+    description: "なんで狂信者になったのか分からない。もしかしたらただ赤色が好きで赤ローブを着ているだけの一般人だったのかもしれない。だとしたら狂信図鑑に登録してしまい申し訳ない。",
+    hint: "好奇心が低く、信仰度と倫理観の崩壊度が極めて低い。幸福度とエメラルド色の神への好感度はやや高い。",
     priority: 30,
     checkCondition: (levels, raw, context) => {
       return levels.faith <= 2 && levels.curiosity <= 3 && levels.ethicsCollapse <= 2 && levels.happiness >= 2 && levels.godAffection >= 2;
@@ -635,13 +635,13 @@ const RESULT_TYPES = [
     id: "hollow_shell",
     no: "19",
     name: "虚無",
-    subtitle: "すべての情動を手放した空洞の信徒",
+    subtitle: "",
     rarity: RARITY.SSR,
     avatar: "🌫️🫥",
-    imageUrl: "",
-    quote: "「……信仰も、好奇心も、喜びも。もう何も残っていないよ。」",
-    description: "すべてのパラメータが低く沈み込み、悪魔への熱狂も神への未練も失った空虚な信徒。ただ静かに教団の片隅で息をしているだけの抜け殻のような存在です。",
-    hint: "信仰度と好奇心と倫理観の崩壊度が極めて低い。幸福度とエメラルド色の神への好感度が中程度。",
+    imageUrl: "assets/images/No19.png",
+    quote: "「」",
+    description: "何を見ても何をしても心を揺さぶられない。何も感じない。誰かの好奇心を満たすために動く空の器のようだ。",
+    hint: "信仰度と好奇心と倫理観の崩壊度が極めて低い。幸福度とエメラルド色の神への好感度は中程度。",
     priority: 50,
     checkCondition: (levels, raw, context) => {
       return levels.faith <= 2 && levels.curiosity <= 2 && levels.ethicsCollapse <= 2 && levels.happiness >= 2 && levels.happiness <= 4 && levels.godAffection >= 2 && levels.godAffection <= 4;
@@ -651,13 +651,13 @@ const RESULT_TYPES = [
     id: "hedonist_drifter",
     no: "20",
     name: "エンジョイ系狂人",
-    subtitle: "美味しい供物に惹かれて居座る居候",
+    subtitle: "",
     rarity: RARITY.SSR,
     avatar: "🍰🍞",
     imageUrl: "assets/images/No20.png",
-    quote: "「ここの集会、お菓子が美味しくて居心地いいんですよね……悪魔？ よく分かりません。」",
-    description: "教団の炊き出しやお茶会に惹かれてなんとなく紛れ込み、居着いてしまった一般人。信仰心も倫理崩壊もほとんどなく、黒ミサの最中もパンをかじっています。あらゆる特化条件を満たさなかった場合の帰着点です。",
-    hint: "エメラルド色の神への好感度が高く、信仰度、好奇心、倫理観の崩壊度、幸福度が極めて高い。",
+    quote: "「地獄の底から貴方に逢いに馳せ参じました……愛だけにィッ！！」",
+    description: "根本が歪み切っている。ハッピーエンドの世界はまるで深海魚にとっての花畑のようで、鮮やかな色彩と陽光は自分の存在を否定し息をすることもままならない。こういう手合いにとっては閉じた海淵の底であろうとも冷たい深海のほうがはるかに人生を楽しむことができるのだ。",
+    hint: "エメラルド色の神への好感度が高く、信仰度、好奇心、倫理観の崩壊度、幸福度はさらに極めて高い。",
     priority: 60,
     checkCondition: (levels, raw, context) => {
       return levels.faith >= 4 && levels.curiosity >= 4 && levels.ethicsCollapse >= 4 && levels.happiness >= 4 && levels.godAffection >= 3;
